@@ -16,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
+use App\Models\Notification;
 use Illuminate\Support\Facades\Storage;
 
 class PasswordEntryController extends Controller
@@ -234,6 +235,15 @@ $entries = $query->where('id', $request->id)->paginate(3);
 $entry->health = self::isWeakPassword($decrypted) ? 'Weak' : 'Strong';
 $entry->save();
 
+if ($entry->health === 'Weak') {
+    Notification::create([
+        'user_id' => Auth::id(),
+        'title' => 'Weak Password Detected',
+        'message' => "The password for '{$entry->title}' is weak. Please update it with a stronger one.",
+        'is_read' => false,
+    ]);
+}
+
     $user = Auth::user();
     $admins = User::role('Admin')->pluck('email')->toArray();
 
@@ -333,14 +343,18 @@ $entry->save();
     // Main fields update
     $entry->title = $request->title;
     $entry->username = $request->username;
-    if ($request->filled('password')) {
-        $entry->encrypted_password = Crypt::encryptString($request->password);
-        $entry->last_changed_at = now(); // ✅ update when password changes
-    }
+    $weakPasswordDetected = false;
 
-    if ($request->filled('password')) {
+if ($request->filled('password')) {
+    $entry->encrypted_password = Crypt::encryptString($request->password);
+    $entry->last_changed_at = now();
+
     $decrypted = $request->password;
     $entry->health = self::isWeakPassword($decrypted) ? 'Weak' : 'Strong';
+
+    if ($entry->health === 'Weak') {
+        $weakPasswordDetected = true;
+    }
 }
 
     $entry->url = $request->url;
@@ -352,6 +366,15 @@ $entry->save();
     $entry->reset_at = $scheduleReset ? now()->addDays(30) : null;
 
     $entry->save();
+
+    if ($weakPasswordDetected) {
+    Notification::create([
+        'user_id' => Auth::id(),
+        'title' => 'Weak Password Updated',
+        'message' => "The updated password for '{$entry->title}' is still weak. Consider using a stronger password.",
+        'is_read' => false,
+    ]);
+}
 
     // Handle social accounts
     $submittedIds = [];

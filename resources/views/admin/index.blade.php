@@ -1,19 +1,19 @@
 <x-app-layout>
-
 <style>
     body {
-        background-color: #f9fafc;
+        background-color: #ffffff;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     .container {
         background-color: #ffffff;
         border-radius: 16px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 8px 20px rgba(255,75,0,0.08);
         padding: 30px;
+        border: 1px solid rgba(255,75,0,0.2);
     }
 
-    .fw-bold { color: #1e293b; }
+    .fw-bold { color: #ffffff; }
 
     /* ===============================
        STAT CARDS
@@ -23,27 +23,27 @@
         align-items: center;
         padding: 18px;
         border-radius: 14px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        border: 1px solid rgba(255,75,0,0.2);
         transition: all 0.25s ease;
+        background: #ffffff !important;
     }
 
     .stat-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+        box-shadow: 0 10px 20px rgba(255,75,0,0.15);
     }
 
     .stat-circle {
         width: 50px;
         height: 50px;
-        background: #fff;
+        background: #F4F4F4;
         border-radius: 12px;
         font-weight: 700;
         font-size: 18px;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #F38A8C;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        color: #000;
     }
 
     .stat-text { margin-left: 14px; }
@@ -51,19 +51,19 @@
     .stat-title {
         font-size: 14px;
         font-weight: 700;
-        color: #1f2937;
+        color: #FF4B00;
     }
 
     /* ===============================
        HEADER
     =============================== */
     .gradient-header {
-        background: linear-gradient(135deg, #FDEDEE, #F9DCDD);
-        color: #842029;
+        background: #FF4B00;
+        color: #ffffff;
         padding: 28px;
         border-radius: 16px;
         margin-bottom: 30px;
-        box-shadow: 0 4px 14px rgba(243,138,140,0.15);
+        box-shadow: 0 8px 20px rgba(255,75,0,0.25);
     }
 
     .gradient-header h2 {
@@ -71,30 +71,39 @@
         font-size: 1.7rem;
     }
 
-    .gradient-header p { color: #7a2d33; }
+    .gradient-header p { color: #ffffff; }
 
     /* ===============================
        BUTTONS
     =============================== */
     .btn-primary {
-        background-color: #F38A8C;
-        border-color: #F38A8C;
+        background-color: #FF4B00;
+        border-color: #FF4B00;
+        color: #ffffff;
     }
 
     .btn-primary:hover {
-        background-color: #C96B6D;
-        border-color: #C96B6D;
+        background-color: #FF4B00;
+        border-color: #FF4B00;
+        opacity: 0.9;
     }
 
     .btn-outline-secondary {
         border-radius: 10px;
+        border-color: #FF4B00;
+        color: #FF4B00;
+    }
+
+    .btn-outline-secondary:hover {
+        background: #FF4B00;
+        color: #ffffff;
     }
 
     .add-user-btn {
         border-radius: 14px;
         padding: 10px 20px;
         font-size: 0.95rem;
-        box-shadow: 0 4px 10px rgba(243,138,140,0.25);
+        box-shadow: 0 6px 14px rgba(255,75,0,0.25);
     }
 
     .add-user-btn:hover {
@@ -106,14 +115,14 @@
        TABLE
     =============================== */
     .modern-table {
-        background: #fff;
+        background: #ffffff;
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+        border: 1px solid rgba(255,75,0,0.2);
     }
 
     .modern-table thead {
-        background: #F38A8C;
+        background: #FF4B00;
     }
 
     .modern-table thead th {
@@ -125,11 +134,11 @@
     }
 
     .modern-table tbody tr {
-        border-bottom: 1px solid #f1f1f1;
+        border-bottom: 1px solid rgba(255,75,0,0.15);
     }
 
     .modern-table tbody tr:hover {
-        background: #fff5f6;
+        background: rgba(255,75,0,0.05);
         transition: 0.2s;
     }
 
@@ -141,21 +150,8 @@
         font-size: 0.75rem;
         border-radius: 8px;
         font-weight: 600;
-    }
-
-    .role-tag.admin {
-        background: #fde2e3;
-        color: #b02a37;
-    }
-
-    .role-tag.editor {
-        background: #fcebea;
-        color: #842029;
-    }
-
-    .role-tag.viewer {
-        background: #f1f3f5;
-        color: #495057;
+        background: #FF4B00;
+        color: #ffffff;
     }
 
     /* ===============================
@@ -165,7 +161,8 @@
         width: 38px;
         height: 38px;
         border-radius: 10px;
-        border: none;
+        border: 1px solid #FF4B00;
+        background: #ffffff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -173,24 +170,32 @@
         margin: 0 4px;
         cursor: pointer;
         transition: 0.2s;
+        color: #FF4B00;
+    }
+
+    .icon-btn:hover {
+        background: #FF4B00;
+        color: #ffffff;
     }
 
     .btn-delete {
-        background: #fde2e3;
-        color: #b02a37;
+        background: #ffffff;
+        color: #FF4B00;
     }
 
     .btn-delete:hover {
-        background: #f8cdd0;
+        background: #FF4B00;
+        color: #ffffff;
     }
 
     .btn-edit {
-        background: #fff0f1;
-        color: #842029;
+        background: #ffffff;
+        color: #FF4B00;
     }
 
     .btn-edit:hover {
-        background: #fde2e3;
+        background: #FF4B00;
+        color: #ffffff;
     }
 </style>
 

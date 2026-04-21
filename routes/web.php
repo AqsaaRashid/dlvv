@@ -20,6 +20,13 @@ use Carbon\Carbon;
 use App\Http\Controllers\SuperAdmin\TenantController;
 
 
+Route::post('/notifications/read', function () {
+    \App\Models\Notification::where('user_id', auth()->id())
+        ->update(['is_read' => true]);
+
+    return response()->json(['success' => true]);
+})->name('notifications.read');
+
 // ✅ Import Spatie middleware classes directly
 use Spatie\Permission\Middlewares\RoleMiddleware;
 use Spatie\Permission\Middlewares\PermissionMiddleware;

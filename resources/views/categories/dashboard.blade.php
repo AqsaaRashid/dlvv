@@ -1,285 +1,645 @@
 <style>
-    /* ==========================================
-   FULL RESPONSIVE FIX (CSS ONLY)
-   NO HTML CHANGES
-   ========================================== */
-
-/* ---------- Tablets & Mobile ---------- */
-@media (max-width: 1024px) {
-
-    /* Stack main layout vertically */
-    .flex.gap-6.items-stretch {
-        flex-direction: column !important;
-        gap: 20px !important;
-    }
-
-    /* Left section full width */
-    .flex-1 {
-        width: 100% !important;
-    }
-
-    /* Right panel becomes normal block */
-    .w-\[320px\] {
-        width: 100% !important;
-        max-width: 100% !important;
-    }
-
-    /* Remove height lock */
-    .h-full {
-        height: auto !important;
-    }
+/* ===============================
+   PAGE
+=============================== */
+body {
+    background: #ffffff;
+    font-family: "Inter", sans-serif;
+    color: #111827;
 }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 640px) {
-
-    /* Category cards single column */
-    .grid.grid-cols-1.sm\:grid-cols-2 {
-        grid-template-columns: 1fr !important;
-    }
-
-    /* Reduce padding everywhere */
-    .category-card {
-        padding: 14px !important;
-    }
-
-    /* Top buttons stack nicely */
-    .top-bar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-    }
-
-    .top-bar a {
-        width: 100% !important;
-        text-align: center;
-    }
-
-    /* Generator & security cards spacing */
-    .bg-\[\#F3F8FF\],
-    .bg-\[\#F6F9FF\] {
-        padding: 16px !important;
-    }
-
-    /* Text scaling */
-    h3 {
-        font-size: 15px !important;
-    }
-
-    p, span {
-        font-size: 13px !important;
-    }
+.dashboard-wrap {
+    width: 100%;
+    padding: 0;
 }
 
-/* ---------- Very small phones ---------- */
-@media (max-width: 375px) {
-
-    .category-text h6 {
-        font-size: 14px;
-    }
-
-    .category-text p {
-        font-size: 12px;
-    }
-
-    .category-actions i {
-        font-size: 14px;
-    }
+/* ===============================
+   TOP AREA
+=============================== */
+.dashboard-top {
+    display: flex;
+    gap: 34px;
+    align-items: flex-start;
+    width: 100%;
+    margin-bottom: 26px;
 }
-    body {
-        background-color: #fff; /* same as screenshot */
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        color: #2c3e50;
-        margin: 0;
-    }
-    /* General icon style */
-.category-actions i {
-    color: #6b7280; /* gray-500 by default */
-    transition: all 0.2s ease-in-out;
+
+.dashboard-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-right {
+    width: 470px;
+    flex-shrink: 0;
+}
+
+/* ===============================
+   TOP BUTTONS
+=============================== */
+.top-bar {
+    display: flex;
+    gap: 10px;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.top-bar .btn-primary {
+    background: #ff5a0a !important;
+    border: none !important;
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 500;
+    height: 35px;
+    padding: 0 12px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1;
+    box-shadow: none !important;
+}
+
+.top-bar .btn-primary i {
+    font-size: 11px;
+    margin: 0 !important;
+}
+
+/* ===============================
+   CATEGORY SECTION
+=============================== */
+.category-grid {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: 38px;
+    margin-bottom: 0;
+}
+.category-card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0;
+    border-radius: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 86px;
+    min-width: 86px;
+    text-align: center;
+    text-decoration: none !important;
     cursor: pointer;
 }
 
-.category-actions i:hover {
-    transform: scale(1.2);
+.category-card:hover h6 {
+    color: #ff5a0a;
 }
 
-/* Subtle hover colors */
-.view-icon i:hover {
-    color: #2563eb; /* blue-600 */
+.category-card .icon-wrap {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #efefef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
 }
-.edit-icon i:hover {
-    color: #059669; /* green-600 */
-}
-.delete-icon i:hover {
-    color: #dc2626; /* red-600 */
+
+.category-card:first-child .icon-wrap {
+    background: #ff5a0a;
 }
 
+.category-card i.main-icon {
+    font-size: 24px;
+    color: #111827;
+}
 
+.category-card:first-child i.main-icon {
+    color: #ffffff;
+}
 
+.category-card h6 {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 500;
+    color: #111827;
+}
 
-    .fw-bold {
-        color: #1b2a4e;
-        font-size: 1.6rem;
-        font-weight: 700;
-        margin-left: -20px; /* left shift heading */
+.category-card p,
+.category-actions {
+    display: none !important;
+}
+
+/* ===============================
+   SECURITY OVERVIEW
+=============================== */
+.security-box {
+    background: #f9f9f9;
+    border-radius: 2px;
+    padding: 26px 24px;
+    width: 100%;
+    min-height: 145px;
+    border: 1px solid #f0f0f0;
+    box-shadow: none;
+}
+
+.security-box h3 {
+    margin: 0 0 24px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.security-row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0 0 16px 0;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(114, 114, 114, 0.22);
+}
+
+.security-row:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.security-label {
+    font-size: 12px;
+    color: #6b7280;
+    min-width: 100px;
+}
+
+.security-value {
+    font-size: 12px;
+    color: #111827;
+    flex: 1;
+    text-align: left;
+}
+
+.security-btn,
+.security-row a.security-btn,
+.security-row button.security-btn {
+    background: #ff5a0a !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 4px !important;
+    font-size: 11px;
+    font-weight: 500;
+    width: 74px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    padding: 0;
+}
+
+/* ===============================
+   GENERATOR SECTION FULL WIDTH
+=============================== */
+.generator-wrap {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.generator-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 12px;
+}
+
+.generator-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.password-preview-box {
+    width: 350px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #efefef;
+    background: #f5f5f5;
+    border-radius: 2px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+#generatedPassword {
+    flex: 1;
+    height: 38px;
+    border: none !important;
+    background: transparent !important;
+    font-size: 14px;
+    color: #8a8a8a;
+    padding: 0 14px;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+#generatedPassword::placeholder {
+    color: #8a8a8a;
+    font-size: 12px;
+}
+
+#copyPassword {
+    width: 42px;
+    min-width: 42px;
+    height: 38px;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ff5a0a !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+#copyPassword i {
+    font-size: 12px;
+}
+
+.generator-box {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 2px;
+    background: #fafafa;
+    padding: 18px 18px 14px 18px;
+    min-height: 56px;
+}
+
+.options-row {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: nowrap;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.option-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #555;
+    white-space: nowrap;
+    margin: 0;
+    line-height: 1;
+}
+
+.option-check input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    border: 1px solid #d7d7d7;
+    background: #fff;
+    border-radius: 1px;
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.option-check input[type="checkbox"]:checked {
+    background: #ff5a0a;
+    border-color: #ff5a0a;
+}
+
+.option-check input[type="checkbox"]:checked::after {
+    content: "✓";
+    color: #fff;
+    font-size: 8px;
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    line-height: 1;
+}
+
+.length-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    min-width: 230px;
+    justify-content: flex-end;
+}
+
+.length-group label {
+    font-size: 12px;
+    color: #555;
+    margin: 0;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+#pwLength {
+    width: 140px;
+    height: 4px;
+    accent-color: #ff5a0a;
+    cursor: pointer;
+}
+
+.length-value-box {
+    width: 22px;
+    height: 15px;
+    border: 1px solid #ececec;
+    background: #f7f7f7;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.length-value-box span {
+    font-size: 12px;
+    color: #b1b1b1;
+    line-height: 1;
+}
+
+.strength-hide {
+    display: none !important;
+}
+
+.generate-btn-row {
+    margin-top: 0;
+}
+
+#generateBtn {
+    width: 88px;
+    height: 28px;
+    border: none !important;
+    border-radius: 2px !important;
+    background: #ff5a0a !important;
+    color: #fff !important;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0;
+    box-shadow: none !important;
+    line-height: 28px;
+}
+
+/* ===============================
+   SUCCESS ALERT
+=============================== */
+.alert-success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+/* ===============================
+   RESPONSIVE
+=============================== */
+@media (max-width: 991px) {
+    .dashboard-top {
+        flex-direction: column;
+    }
+
+    .dashboard-right {
+        width: 100%;
     }
 
     .category-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        flex-wrap: wrap;
         gap: 20px;
-        margin-top: 25px;
+    }
+
+    .generator-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .password-preview-box {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .options-row {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .length-group {
+        margin-left: 0;
+        min-width: 100%;
+        justify-content: flex-start;
+    }
+
+    #pwLength {
+        width: 100%;
+        max-width: 220px;
+    }
+}
+
+
+/* ===============================
+   RESPONSIVE IMPROVEMENTS
+=============================== */
+
+/* Tablets */
+@media (max-width: 991px) {
+
+    .dashboard-top {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .dashboard-right {
+        width: 100%;
+    }
+
+    .top-bar {
+        flex-wrap: wrap;
+    }
+
+    .category-grid {
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: flex-start;
+    }
+
+    .generator-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .password-preview-box {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .options-row {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .length-group {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+    }
+
+    #pwLength {
+        width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+
+    .top-bar {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .top-bar .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .category-grid {
+        justify-content: space-between;
+        gap: 14px;
     }
 
     .category-card {
-        border-radius: 8px;
-        padding: 18px 20px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        transition: all 0.3s ease;
+        width: 70px;
+        min-width: 70px;
     }
 
-    .category-card:hover {
-        transform: translateY(-3px);
+    .category-card .icon-wrap {
+        width: 60px;
+        height: 60px;
     }
 
-    .category-left {
-        display: flex;
-        align-items: center;
-        gap: 12px;
+    .category-card i.main-icon {
+        font-size: 20px;
     }
 
-    .category-text h6 {
-        font-size: 1rem;
-        font-weight: 600;
-        color: #111827;
-        margin-bottom: 6px;
+    .category-card h6 {
+        font-size: 11px;
     }
 
-    .category-text p {
-        font-size: 0.85rem;
-        color: #4b5563;
-        margin: 0;
+    .security-box {
+        padding: 18px;
     }
 
-    .category-actions {
-        display: flex;
-        align-items: center;
-        gap: 12px;
+    .security-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
     }
 
-    .category-actions a,
-    .category-actions button {
-        border: none;
-        background: transparent;
+    .security-btn {
+        width: 100%;
+    }
+
+    .generator-title {
         font-size: 16px;
-        color: #4b5563;
-        cursor: pointer;
-        transition: all 0.2s;
     }
 
-    .category-actions a:hover,
-    .category-actions button:hover {
-        color: #2563eb;
+    .password-preview-box {
+        height: 36px;
     }
 
-    .category-actions .text-danger:hover {
-        color: #dc2626 !important;
-    }
-
-   .top-bar {
-    display: flex;
-    justify-content: flex-start; 
-    align-items: center;
-    margin-bottom: 20px;
-    gap: 10px; /* small gap if needed */
-}
-
-    .equal-box {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-
-   .btn-primary {
-    background-color: #F38A8C;
-    color: #fff;
-    border-radius: 6px;
-    padding: 8px 16px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.3s;
-    text-decoration: none;
-}
-
-.btn-primary:hover {
-    background-color: #C96B6D;
-    color: #fff;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(243,138,140,0.35);
-}
-
-    /* Light pastel background colors like screenshot */
-    .bg-blue { background-color: #f3f7fb; }
-    .bg-pink { background-color: #fdf2f2; }
-    .bg-purple { background-color: #f8f5ff; }
-    .bg-yellow { background-color: #fefcf5; }
-    .bg-green { background-color: #f6fdf6; }
-    /* ==============================
-   SECURITY OVERVIEW – MOBILE FIX
-   ============================== */
-@media (max-width: 640px) {
-
-    /* Stack rows vertically */
-    .bg-\[\#F6F9FF\] .flex.items-center.justify-between {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 10px;
-    }
-
-    /* Right side (date + button) */
-    .bg-\[\#F6F9FF\] .flex.items-center.gap-4 {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    /* Backup button full width */
-    .bg-\[\#F6F9FF\] button {
-        width: 100%;
-        text-align: center;
-    }
-
-    /* Reduce date text size slightly */
-    .bg-\[\#F6F9FF\] span {
+    #generatedPassword {
         font-size: 12px;
     }
+
+    #copyPassword {
+        width: 36px;
+        min-width: 36px;
+    }
+
+    .options-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .option-check {
+        width: 100%;
+    }
+
+    .length-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .length-value-box {
+        width: 30px;
+        height: 18px;
+    }
+
+    .generate-btn-row {
+        width: 100%;
+    }
+
+    #generateBtn {
+        width: 100%;
+        height: 34px;
+    }
 }
-.modal-header h5{
-    margin-left:10px;
+
+/* Extra small devices */
+@media (max-width: 400px) {
+
+    .category-grid {
+        justify-content: center;
+    }
+
+    .category-card {
+        width: 65px;
+    }
+
+    .category-card .icon-wrap {
+        width: 55px;
+        height: 55px;
+    }
+
+    .generator-title {
+        font-size: 15px;
+    }
 }
 </style>
 
-<div class="px-0 py-0">
+<div class="dashboard-wrap">
 
-<div class="flex gap-6 items-stretch h-full">
+    <!-- TOP ROW -->
+    <div class="dashboard-top">
+        <div class="dashboard-left">
 
-        <!-- ================= LEFT SIDE (Categories) ================= -->
-        <div class="flex-1">
+            <div class="top-bar">
+                <a href="{{ route('passwords.create') }}" class="btn-primary">
+                    <i class="bi bi-plus-circle"></i> Add New Password
+                </a>
 
-<div class="top-bar flex items-center justify-start mb-3">
-
-    <a href="{{ route('passwords.create') }}" class="btn-primary" style="width:180px;">
-        <i class="bi bi-plus-circle me-1"></i> Add New Password
-    </a>
-
-    <a href="{{ route('categories.create') }}" class="btn-primary" style="width:180px; margin-left: 4px; ">
-        <i class="bi bi-plus-circle me-1"></i> Add New Category
-    </a>
-
-</div>
-
+                <a href="{{ route('categories.create') }}" class="btn-primary">
+                    <i class="bi bi-plus-circle"></i> Add New Category
+                </a>
+            </div>
 
             @if(session('success'))
                 <div class="alert-success">
@@ -287,175 +647,108 @@
                 </div>
             @endif
 
-            <!-- GRID (Reduced Width Cards) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+            @php $categories = $categories->take(4); @endphp
 
-{{-- @php $categories = $categories->take(4); @endphp --}}
-       
-
-
-  @forelse($categories as $index => $category)                    <div class="category-card 
-                        @if($loop->index % 5 == 0) bg-blue 
-                        @elseif($loop->index % 5 == 1) bg-pink
-                        @elseif($loop->index % 5 == 2) bg-purple
-                        @elseif($loop->index % 5 == 3) bg-yellow
-                        @else bg-green @endif
-                        rounded-xl shadow-sm flex items-center justify-between p-4">
-
-                        <div class="flex items-center gap-3">
-                            <i class="{{ $category->icon ?? 'bi bi-folder' }}"></i>
-
-                            <div>
-                                <h6 class="font-semibold text-gray-800">{{ $category->name }}</h6>
-                                <p class="text-xs text-gray-500">{{ $category->description }}</p>
-                            </div>
-                        </div>
-
-                        <div class="category-actions flex items-center gap-2">
-    <a href="{{ route('categories.show', $category->id) }}">
-        <i class="bi bi-eye-fill"></i>
-    </a>
-
-    @if(!$category->is_default)
-        <a href="{{ route('categories.edit', $category->id) }}">
-            <i class="bi bi-pencil-fill"></i>
-        </a>
-        <form method="POST" action="{{ route('categories.destroy', $category->id) }}">
-            @csrf @method('DELETE')
-            <button type="submit"><i class="bi bi-trash3-fill text-danger"></i></button>
-        </form>
-    @endif
-</div>
-
-                    </div>
-
-                @empty
-                    <p class="text-gray-500 col-span-2 text-center">No categories found.</p>
-                @endforelse
+           <div class="category-grid">
+    @forelse($categories as $index => $category)
+        <a href="{{ route('categories.show', $category->id) }}" class="category-card">
+            <div class="icon-wrap">
+                <i class="{{ $category->icon ?? 'bi bi-folder' }} main-icon"></i>
             </div>
-                        
-            @include('passwords.dashboard')
-
-
+            <h6>{{ $category->name }}</h6>
+        </a>
+    @empty
+        <p class="text-gray-500">No categories found.</p>
+    @endforelse
+</div>
         </div>
-                    
 
+        <div class="dashboard-right">
+            <div class="security-box">
+                <h3>Security Overview</h3>
 
-        <!-- ================= RIGHT SIDE (Password Generator) ================= -->
-<!-- ================= RIGHT SIDE (Password Generator + Security Overview) ================= -->
-<div class="w-[320px] h-full flex flex-col">
+                <div class="security-row">
+                    <div class="security-label">Last Backup</div>
+                    <div class="security-value">
+                        {{ auth()->user()->last_backup_at ? auth()->user()->last_backup_at->format('M d, h:i A') : 'Never' }}
+                    </div>
+                    <button type="button" onclick="openBackupModal()" class="security-btn">
+                        Backup
+                    </button>
+                </div>
 
-    <!-- Password Generator -->
-    <div class="bg-[#FDEDEE] rounded-2xl shadow-sm p-6">
-        <h3 class="text-[17px] font-semibold text-slate-900 mb-4">Quick Password Generator</h3>
+                <div class="security-row">
+                    <div class="security-label">Weak Passwords</div>
+<div class="security-value">{{ $weakPasswords->count() }} Found</div>                    <a href="{{ route('passwords.weak') }}" class="security-btn">
+                        Update
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        <!-- Password Preview -->
-        <div class="mb-3">
-            <label class="block text-sm font-medium text-slate-700 mb-1">Generated Password</label>
-            <div class="flex items-center">
-                <input id="generatedPassword" readonly
-                       class="flex-1 px-3 py-2 border border-gray-300 rounded-l-lg bg-white text-sm" />
+    <!-- FULL WIDTH GENERATOR -->
+    <div class="generator-wrap">
+        <div class="generator-top-row">
+            <div class="generator-title">Quick Password Generator</div>
 
-                <button id="copyPassword"
-                        class="px-3 py-2 bg-[#F38A8C] text-white rounded-r-lg hover:bg-[#C96B6D] transition">
+            <div class="password-preview-box">
+                <input id="generatedPassword" readonly placeholder="Password" />
+                <button id="copyPassword" type="button">
                     <i class="bi bi-clipboard"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Length Slider -->
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">
-                Length: <span id="pwLengthValue" class="font-semibold">12</span>
-            </label>
-            <input type="range" id="pwLength" min="6" max="32" value="12" class="w-full accent-[#F38A8C]">
-        </div>
+        <div class="generator-box">
+            <div class="options-row">
+                <label class="option-check">
+                    <input type="checkbox" checked>
+                    <span>Upper Case</span>
+                </label>
 
-        <!-- Strength Indicator -->
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">Strength</label>
-            <div class="h-2 w-full bg-gray-200 rounded-full">
-                <div id="pwStrengthFill" class="h-2 bg-green-500 w-0 transition-all"></div>
-            </div>
-        </div>
+                <label class="option-check">
+                    <input type="checkbox" checked>
+                    <span>Lower Case</span>
+                </label>
 
-        <!-- Generate Button -->
-        <button id="generateBtn"
-                class="w-full px-5 py-2 xl bg-[#F38A8C] text-white font-medium hover:bg-[#C96B6D] transition"style="border-radius:8px;">
-            Generate Password
-        </button>
-    </div>
+                <label class="option-check">
+                    <input type="checkbox" checked>
+                    <span>Numeric</span>
+                </label>
 
+                <label class="option-check">
+                    <input type="checkbox">
+                    <span>Symbols</span>
+                </label>
 
-
-    <!-- 🔥 SECURITY OVERVIEW SECTION (Same width, placed below) -->
-    <div class="bg-[#FDEDEE] rounded-2xl shadow-sm mt-4 p-6 border border-slate-200/40">
-
-        <div class="flex items-center gap-3 mb-6">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                 class="stroke-[#F38A8C] opacity-90" fill="none" stroke-width="2"
-                 stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-
-            <h3 class="text-[16px] font-semibold text-slate-900 tracking-tight">
-                Security Overview
-            </h3>
-        </div>
-
-        <div class="space-y-6">
-
-            <!-- Last Backup -->
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17"
-                         class="stroke-[#E7B80A]" fill="none" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round">
-                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
-                        <path d="M3 5v6c0 1.7 4 3 9 3s9-1.3 9-3V5"/>
-                        <path d="M3 11v6c0 1.7 4 3 9 3s9-1.3 9-3v-6"/>
-                    </svg>
-
-                    <span class="text-[14px] text-slate-700">Last Backup</span>
-                </div>
-
-                <div class="flex items-center gap-4">
-                    <span class="text-slate-700 text-[13px]">
-                        {{ auth()->user()->last_backup_at ? auth()->user()->last_backup_at->format('M d, h:i A') : 'Never' }}
-                    </span>
-
-                   <button type="button"
-    onclick="openBackupModal()"
-    class="px-4 py-1.5 rounded-lg bg-[#F38A8C] text-white text-[13px] shadow-sm hover:bg-[#C96B6D] transition">
-    Backup
-</button>
-
+                <div class="length-group">
+                    <label>Password Length</label>
+                    <input type="range" id="pwLength" min="6" max="32" value="20">
+                    <div class="length-value-box">
+                        <span id="pwLengthValue">20</span>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Divider -->
-        <div class="border-t border-slate-300/40 my-6"></div>
+            <div class="strength-hide">
+                <div class="h-2 w-full bg-gray-200 rounded-full">
+                    <div id="pwStrengthFill" class="h-2 bg-green-500 w-0 transition-all"></div>
+                </div>
+            </div>
 
-        <!-- Weak Passwords -->
-        <div class="flex items-center justify-between">
-            <span class="text-[14px] text-slate-700">Weak Passwords Found</span>
-
-            <a href="{{ route('passwords.weak') }}"
-               class="px-4 py-1.5 rounded-lg bg-[#F38A8C] text-white text-[13px] shadow-sm hover:bg-[#C96B6D] transition">
-                Update
-            </a>
+            
         </div>
     </div>
-
-</div>
-</div>
+<div class="generate-btn-row">
+                <button id="generateBtn" type="button">Generate</button>
+            </div>
+    @include('passwords.dashboard')
 </div>
 
 <div class="modal fade" id="backupPasswordModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-
             <div class="modal-header">
                 <h5 class="modal-title fw-bold text-[#F38A8C]">Confirm Identity</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -467,19 +760,17 @@
                     <p class="mb-2">Please enter your account password to continue.</p>
 
                     <div class="position-relative">
-    <input type="password" 
-           name="password" 
-           id="backupPasswordInput"
-           class="form-control pe-5"
-           placeholder="Enter your password"
-           required>
+                        <input type="password"
+                               name="password"
+                               id="backupPasswordInput"
+                               class="form-control pe-5"
+                               placeholder="Enter your password"
+                               required>
 
-    <i class="bi bi-eye-slash position-absolute top-50 end-0 translate-middle-y me-3"
-       id="toggleBackupPassword"
-       style="cursor: pointer; font-size: 18px; color: #6b7280;"></i>
-</div>
-
-
+                        <i class="bi bi-eye-slash position-absolute top-50 end-0 translate-middle-y me-3"
+                           id="toggleBackupPassword"
+                           style="cursor: pointer; font-size: 18px; color: #6b7280;"></i>
+                    </div>
                 </div>
 
                 <div class="modal-footer">
@@ -492,7 +783,6 @@
                     </button>
                 </div>
             </form>
-
         </div>
     </div>
 </div>
@@ -514,14 +804,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/[^A-Za-z0-9]/.test(pw)) score++;
     const width = (score / 4) * 100;
     strengthBar.style.width = width + '%';
-    strengthBar.className = 'h-2 transition-all ' + 
+    strengthBar.className = 'h-2 transition-all ' +
       (score <= 1 ? 'bg-red-500' :
        score == 2 ? 'bg-yellow-500' :
        score == 3 ? 'bg-green-400' :
        'bg-green-600');
   }
 
-  function generatePassword(len = 12) {
+  function generatePassword(len = 20) {
     const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+[]{}";
     let pw = '';
     for (let i = 0; i < len; i++) {
@@ -545,14 +835,13 @@ document.addEventListener('DOMContentLoaded', () => {
     copyBtn.innerHTML = '<i class="bi bi-check-lg"></i>';
     setTimeout(() => (copyBtn.innerHTML = '<i class="bi bi-clipboard"></i>'), 1000);
   });
-  
 });
 
 function openBackupModal() {
     let modal = new bootstrap.Modal(document.getElementById('backupPasswordModal'));
     modal.show();
 }
-// 🔥 Toggle backup password visibility
+
 document.addEventListener("DOMContentLoaded", () => {
     const input = document.getElementById("backupPasswordInput");
     const toggle = document.getElementById("toggleBackupPassword");
@@ -569,6 +858,4 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
-
-
 </script>

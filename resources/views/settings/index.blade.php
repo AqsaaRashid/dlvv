@@ -105,169 +105,151 @@
 }
 
 /* =========================================================
-   THEME OVERRIDE (CSS ONLY)
-   DO NOT CHANGE HTML
-   Primary theme: #F38A8C
-   Hover: #C96B6D
-   Soft BG: #FDEDEE
+   CUSTOM THEME (ONLY 3 COLORS)
+   #FF4B00 | #ffffff | #F4F4F4
    ========================================================= */
 
 :root{
-  --theme:#F38A8C;
-  --theme-hover:#C96B6D;
-  --theme-soft:#FDEDEE;
-  --theme-soft-2:#F9DCDD;
-  --text-dark:#0f172a;
-  --muted:#64748b;
-  --border:#e5e7eb;
+  --theme:#FF4B00;
+  --theme-soft:#F4F4F4;
+  --border:#F4F4F4;
 }
 
-/* Header gradient -> theme */
+/* Header */
 .gradient-header{
-  background: linear-gradient(135deg, var(--theme-soft), var(--theme-soft-2)) !important;
-  color: #842029 !important;
-  box-shadow: 0 2px 12px rgba(243,138,140,.18) !important;
+  background:#ffffff !important;
+  color: var(--theme) !important;
+  border-left:5px solid var(--theme);
+  box-shadow:0 4px 10px rgba(255,75,0,.08) !important;
 }
 .gradient-header p{
-  color: var(--muted) !important;
+  color: var(--theme) !important;
+  opacity:.7;
 }
 
 /* Cards */
 .section-card{
-  border-color: rgba(243,138,140,.25) !important;
+  border-color: rgba(255,75,0,.15) !important;
+  background:#ffffff !important;
 }
 .section-card:hover{
-  box-shadow: 0 10px 22px rgba(15,23,42,.08) !important;
+  box-shadow:0 10px 20px rgba(255,75,0,.1) !important;
 }
 
-/* All primary blue buttons -> theme */
+/* Buttons (primary) */
 .bg-blue-600,
 button.bg-blue-600,
 a.bg-blue-600{
   background-color: var(--theme) !important;
   border-color: var(--theme) !important;
-  color:#fff !important;
+  color:#ffffff !important;
 }
-.bg-blue-600:hover,
-button.bg-blue-600:hover,
-a.bg-blue-600:hover{
-  background-color: var(--theme-hover) !important;
-  border-color: var(--theme-hover) !important;
+.bg-blue-600:hover{
+  opacity:.9;
 }
 
-/* Outline primary buttons -> theme */
+/* Outline buttons */
 .btn-outline-primary{
   border-color: var(--theme) !important;
   color: var(--theme) !important;
 }
 .btn-outline-primary:hover{
   background-color: var(--theme) !important;
-  color:#fff !important;
+  color:#ffffff !important;
 }
 
-/* Any "text-blue-600" icons -> theme */
-.text-blue-600{ color: var(--theme) !important; }
-
-/* Specific icons in headings -> theme */
-.bi-person-circle,
-.bi-shield-lock-fill,
-.bi-image,
-.bi-database,
-.bi-gear-wide{
+/* Icons */
+.text-blue-600,
+.text-purple-600,
+.text-indigo-600,
+.text-pink-600,
+.text-green-600,
+.text-yellow-600{
   color: var(--theme) !important;
 }
 
-/* Focus ring and focus border -> theme */
+/* Inputs */
+input, select, textarea,
+.form-control, .form-select{
+  border-color: rgba(255,75,0,.2) !important;
+  background:#F4F4F4 !important;
+  color: var(--theme) !important;
+}
+
 input:focus,
 select:focus,
-textarea:focus,
-.form-control:focus,
-.form-select:focus{
+textarea:focus{
   border-color: var(--theme) !important;
-  box-shadow: 0 0 0 3px rgba(243,138,140,.25) !important;
-  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(255,75,0,.2) !important;
+  background:#ffffff !important;
 }
 
-/* Inputs default border polish */
-input, select, textarea, .form-control, .form-select{
-  border-color: var(--border) !important;
-}
-
-/* Toggle switch (peer-checked bg) -> theme */
+/* Toggle switch */
 .peer:checked ~ div,
 .peer-checked\:bg-blue-600{
   background-color: var(--theme) !important;
 }
 
-/* Accent checkboxes (Tailwind accent-blue-600) -> theme */
+/* Checkboxes */
 .accent-blue-600{
   accent-color: var(--theme) !important;
 }
 
-/* Links that were blue -> theme */
+/* Links */
 a.text-blue-600{
   color: var(--theme) !important;
 }
-a.text-blue-600:hover{
-  color: var(--theme-hover) !important;
-}
 
-/* Re-auth button outline secondary -> give it a theme edge */
-.btn-outline-secondary:hover{
-  border-color: var(--theme) !important;
-  color: var(--theme) !important;
-  background: rgba(243,138,140,.08) !important;
-}
-
-/* Keep danger red as-is but improve button hover feel */
-.btn-outline-danger:hover{
-  box-shadow: 0 10px 18px rgba(220,38,38,.12) !important;
-}
-
-/* Warning alert border tweak */
+/* Alerts */
 .alert-warning{
-  border-color: rgba(243,138,140,.25) !important;
+  border-color: rgba(255,75,0,.2) !important;
+  background:#F4F4F4 !important;
 }
 
-/* Active sessions buttons remain red but keep consistent radius */
+/* Danger buttons (kept same color theme) */
 button.bg-red-600,
-a.bg-red-600{
-  border-radius: 8px !important;
+a.bg-red-600,
+.btn-danger{
+  background-color: var(--theme) !important;
+  border-color: var(--theme) !important;
+  color:#ffffff !important;
 }
 
-/* MODALS: make headers/borders match theme */
+/* Modal */
 .modal-content{
-  border-radius: 14px !important;
-  border: 1px solid rgba(243,138,140,.25) !important;
+  border-radius:14px !important;
+  border:1px solid rgba(255,75,0,.2) !important;
 }
 .modal-header{
-  background: linear-gradient(135deg, var(--theme-soft), #fff) !important;
-  border-bottom: 1px solid rgba(243,138,140,.25) !important;
+  background:#ffffff !important;
+  border-bottom:1px solid rgba(255,75,0,.2) !important;
 }
-.modal-title.text-danger{
-  color: #b42318 !important;
+.modal-title{
+  color: var(--theme) !important;
 }
 
-/* Dark mode refinements (keep your logic, just theme polish) */
+/* Dark Mode (Adjusted to theme) */
+body.dark-mode{
+  background:#F4F4F4 !important;
+  color: var(--theme) !important;
+}
+
+body.dark-mode .container,
 body.dark-mode .section-card{
-  border-color: rgba(243,138,140,.22) !important;
-}
-body.dark-mode .gradient-header{
-  background: linear-gradient(135deg, rgba(243,138,140,.22), rgba(243,138,140,.10)) !important;
-  color: #ffe4e6 !important;
-}
-body.dark-mode .gradient-header p{
-  color: #cbd5e1 !important;
-}
-body.dark-mode .btn-outline-primary{
-  border-color: var(--theme) !important;
-  color: #ffd6d9 !important;
-}
-body.dark-mode .btn-outline-primary:hover{
-  background: var(--theme) !important;
-  color:#0b1220 !important;
+  background:#ffffff !important;
+  color: var(--theme) !important;
 }
 
+body.dark-mode input,
+body.dark-mode select{
+  background:#F4F4F4 !important;
+  color: var(--theme) !important;
+}
+
+body.dark-mode .gradient-header{
+  background:#ffffff !important;
+  color: var(--theme) !important;
+}
     </style>
 
     <div class="container py-4" style="margin-top:-10px;">

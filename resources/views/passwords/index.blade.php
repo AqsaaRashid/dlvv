@@ -326,6 +326,204 @@ body{
 .border-top{
   border-color:var(--theme-border) !important;
 }
+/* =========================================
+   FORM THEME – NO BLUE (CORAL / PREMIUM)
+   ========================================= */
+.btn-success{
+    background-color:#C96B6D !important; 
+    border: none !important;
+
+}
+.btn-success :hover{
+    color: #C96B6D !important;
+        border: none !important;
+
+}
+
+:root {
+  --form-main: #F38A8C;
+  --form-hover: #C96B6D;
+  --form-soft: #FDEDEE;
+  --form-border: #f1c6c7;
+  --form-text: #2c3e50;
+}
+
+/* Labels */
+.form-label {
+    color: #842029;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Inputs */
+.form-control {
+    background: #fff;
+    border: 1px solid var(--form-border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    transition: all 0.2s ease;
+    color: var(--form-text);
+}
+
+/* Focus state */
+.form-control:focus {
+    border-color: var(--form-main);
+    box-shadow: 0 0 0 3px rgba(243, 138, 140, 0.15);
+    background: #fff;
+}
+
+/* Select dropdown */
+.form-select {
+    border-radius: 10px;
+    border: 1px solid var(--form-border);
+}
+
+.form-select:focus {
+    border-color: var(--form-main);
+    box-shadow: 0 0 0 3px rgba(243,138,140,.15);
+}
+
+/* Input group button (eye icon etc) */
+.input-group .btn {
+    border-radius: 10px;
+    border: 1px solid var(--form-border);
+}
+
+/* Primary button (Save) */
+.btn-primary {
+    background: var(--form-main);
+    border-color: var(--form-main);
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: var(--form-hover);
+    border-color: var(--form-hover);
+    transform: translateY(-1px);
+}
+
+/* Outline button (Add social) */
+.btn-outline-primary {
+    border: 1px solid var(--form-main);
+    color: var(--form-main);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background: var(--form-main);
+    color: #fff;
+}
+
+/* Checkbox */
+.form-check-input:checked {
+    background-color: var(--form-main);
+    border-color: var(--form-main);
+}
+
+/* Social cards */
+#social-accounts-wrapper .card {
+    border-radius: 12px;
+    border: 1px solid var(--form-border);
+    background: #fff;
+}
+
+/* Remove button */
+.btn-danger {
+    border-radius: 8px;
+}
+
+/* Upload icon */
+.logo-upload-icon {
+    color: var(--form-main);
+    font-weight: 500;
+}
+
+.logo-upload-icon:hover {
+    color: var(--form-hover);
+}
+
+/* Section divider */
+hr {
+    border-color: var(--form-border);
+}
+
+/* Heading */
+h2.fw-bold {
+    color: #842029;
+}
+/* =========================================
+   TABLE VIEW – REMOVE BLUE COMPLETELY
+   ========================================= */
+
+/* Table container */
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--theme-border);
+}
+
+/* Table header */
+.table thead {
+    background: #FDEDEE; /* soft coral */
+}
+
+.table thead th {
+    color: #842029;
+    font-weight: 600;
+    border-bottom: 1px solid var(--theme-border);
+}
+
+/* Table rows */
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.table tbody tr:hover {
+    background: rgba(243, 138, 140, 0.08);
+}
+
+/* Table cells */
+.table td {
+    border-color: var(--theme-border);
+    vertical-align: middle;
+}
+
+/* Remove Bootstrap blue striped rows */
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #fff !important;
+}
+
+/* Remove Bootstrap blue hover */
+.table-hover > tbody > tr:hover {
+    background-color: rgba(243,138,140,.08) !important;
+}
+
+/* Links inside table */
+.table a {
+    color: var(--theme);
+    text-decoration: none;
+}
+
+.table a:hover {
+    color: var(--theme-hover);
+}
+
+/* Buttons inside table */
+.table .btn-primary {
+    background: var(--theme) !important;
+    border-color: var(--theme) !important;
+}
+
+.table .btn-primary:hover {
+    background: var(--theme-hover) !important;
+}
+
+/* Pagination already fixed but ensure consistency */
+.pagination .page-item.active .page-link {
+    background: var(--theme);
+    border-color: var(--theme);
+}
 </style>
 
 
@@ -339,16 +537,47 @@ body{
             
             
 
-           <form method="GET" action="{{ route('passwords.index') }}" class="mb-4 flex justify-end">
-    
+           <form method="GET" action="{{ route('passwords.index') }}" class="mb-4">
+    <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
 
-    <!-- ✅ New Button -->
-    <a href="{{ route('passwords.tableView') }}" 
-       class="ml-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
-         Table View
-    </a>
-   
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <input 
+                type="text" 
+                name="search" 
+                value="{{ request('search') }}"
+                placeholder="Search passwords..."
+                class="form-control"
+                style="max-width: 220px;"
+            >
 
+            <select name="letter" class="form-select" style="max-width: 130px;">
+                <option value="">All Letters</option>
+                @foreach(range('A', 'Z') as $ltr)
+                    <option value="{{ $ltr }}" {{ request('letter') == $ltr ? 'selected' : '' }}>
+                        {{ $ltr }}
+                    </option>
+                @endforeach
+            </select>
+
+            <select name="sort" class="form-select" style="max-width: 130px;">
+                <option value="asc" {{ request('sort') == 'asc' ? 'selected' : '' }}>A to Z</option>
+                <option value="desc" {{ request('sort') == 'desc' ? 'selected' : '' }}>Z to A</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">
+                Apply
+            </button>
+
+            <a href="{{ route('passwords.index') }}" class="btn btn-secondary">
+                Reset
+            </a>
+        </div>
+
+        <a href="{{ route('passwords.tableView') }}" 
+           class="btn btn-success text-white">
+            Table View
+        </a>
+    </div>
 </form>
 
 

@@ -53,20 +53,6 @@
         border-radius: 6px;
     }
 
-    .filter-bar {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-bottom: 20px;
-    }
-
-    .filter-bar select {
-        border-radius: 6px;
-        border: 1px solid #ccc;
-        padding: 6px 10px;
-        font-size: 14px;
-    }
-
     .btn {
         font-size: 0.875rem;
         border-radius: 6px;
@@ -90,195 +76,270 @@
         text-align: center;
         margin-top: 20px;
     }
+
+    :root{
+      --theme:#ff5a00;
+      --theme-hover:#e65100;
+      --theme-soft:#fff1e8;
+      --theme-border:rgba(255,90,0,.20);
+    }
+
+    body{
+      background:#f9fafc !important;
+    }
+
+    .container{
+      border:1px solid var(--theme-border) !important;
+      box-shadow:0 12px 30px rgba(0,0,0,.05) !important;
+    }
+
+    .fw-bold{
+      color:#842029 !important;
+    }
+
+    .table thead,
+    .table-light{
+      background:var(--theme-soft) !important;
+    }
+
+    .table thead th{
+      color:#842029 !important;
+      font-weight:600 !important;
+    }
+
+    .table-hover tbody tr:hover{
+      background:rgba(255,90,0,.04) !important;
+    }
+
+    a.text-primary{
+      color:var(--theme) !important;
+    }
+    a.text-primary:hover{
+      color:var(--theme-hover) !important;
+    }
+
+    .badge.bg-secondary{
+      background:var(--theme) !important;
+    }
+
+    .badge-strong{
+      background:#e8f7ef !important;
+      color:#1b5e20 !important;
+    }
+
+    .badge-weak{
+      background:#fdeaea !important;
+      color:#b91c1c !important;
+    }
+
+    .badge-outdated{
+      background:#fff3e6 !important;
+      color:#c2410c !important;
+    }
+
+    .action-btn.edit{
+      color:var(--theme) !important;
+    }
+    .action-btn.edit:hover{
+      color:var(--theme-hover) !important;
+    }
+
+    .action-btn.delete:hover{
+      transform:scale(1.1);
+    }
+
+    .action-btn.share{
+      color:var(--theme) !important;
+    }
+
+    .spinner-border{
+      color:var(--theme) !important;
+    }
+
+    .page-item.active .page-link{
+      background:var(--theme) !important;
+      border-color:var(--theme) !important;
+    }
+
+    .page-link{
+      color:var(--theme) !important;
+    }
+
+    .page-link:hover{
+      background:rgba(255,90,0,.08) !important;
+    }
+
+    .table{
+      border-radius:12px;
+      overflow:hidden;
+    }
+
     /* =========================================================
-   CORAL PREMIUM THEME – VAULT TABLE
-   Primary: #F38A8C
-   Hover: #C96B6D
-   Soft: #FDEDEE
-   ========================================================= */
+       EXACT FILTER BAR LIKE SCREENSHOT
+       ========================================================= */
+    .filter-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: nowrap;
+        margin-bottom: 20px;
+        border: 1px solid #ff8a65;
+        border-radius: 2px;
+        background: #ffffff;
+        padding: 18px 24px;
+    }
 
-:root{
-  --theme:#F38A8C;
-  --theme-hover:#C96B6D;
-  --theme-soft:#FDEDEE;
-  --theme-border:rgba(243,138,140,.25);
-}
+    .filter-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #141414;
+        line-height: 1;
+        white-space: nowrap;
+        margin-right: 10px;
+        min-width: 112px;
+    }
 
-/* Background */
-body{
-  background:#f9fafc !important;
-}
+    .filter-chip {
+        min-width: 154px;
+        height: 34px;
+        padding: 0 12px !important;
+        border: 0 !important;
+        border-radius: 2px !important;
+        box-shadow: none !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-image: none !important;
+    }
 
-/* Container polish */
-.container{
-  border:1px solid var(--theme-border) !important;
-  box-shadow:0 12px 30px rgba(0,0,0,.05) !important;
-}
+    .btn-outline-success.filter-chip {
+        background: #e5f1e5 !important;
+        color: #37a54a !important;
+    }
 
-/* Heading */
-.fw-bold{
-  color:#842029 !important;
-}
+    .btn-outline-success.filter-chip:hover,
+    .btn-outline-success.filter-chip.active {
+        background: #dcecdc !important;
+        color: #2f9540 !important;
+    }
 
-/* Table header */
-.table thead,
-.table-light{
-  background:var(--theme-soft) !important;
-}
+    .btn-outline-danger.filter-chip {
+        background: #f3efea !important;
+        color: #ff5a00 !important;
+    }
 
-.table thead th{
-  color:#842029 !important;
-  font-weight:600 !important;
-}
+    .btn-outline-danger.filter-chip:hover,
+    .btn-outline-danger.filter-chip.active {
+        background: #ebe4dc !important;
+        color: #e65100 !important;
+    }
 
-/* Row hover */
-.table-hover tbody tr:hover{
-  background:rgba(243,138,140,.06) !important;
-}
+    .btn-outline-warning.filter-chip {
+        background: #f8e7e7 !important;
+        color: #ff2a2a !important;
+    }
 
-/* Links */
-a.text-primary{
-  color:var(--theme) !important;
-}
-a.text-primary:hover{
-  color:var(--theme-hover) !important;
-}
+    .btn-outline-warning.filter-chip:hover,
+    .btn-outline-warning.filter-chip.active {
+        background: #f2dddd !important;
+        color: #ef1d1d !important;
+    }
 
-/* Category badge */
-.badge.bg-secondary{
-  background:var(--theme) !important;
-}
+    .filter-dropdown-wrap {
+        margin-left: auto;
+        position: relative;
+        width: 360px;
+        min-width: 360px;
+    }
 
-/* Health badges refinement */
-.badge-strong{
-  background:#e8f7ef !important;
-  color:#1b5e20 !important;
-}
+    .filter-dropdown-wrap::after {
+        content: "";
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        width: 6px;
+        height: 6px;
+        border-right: 1.5px solid #111111;
+        border-bottom: 1.5px solid #111111;
+        transform: translateY(-65%) rotate(45deg);
+        pointer-events: none;
+    }
 
-.badge-weak{
-  background:#fdeaea !important;
-  color:#b91c1c !important;
-}
+    #categorySelect,
+    .filter-bar select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        width: 100% !important;
+        height: 34px;
+        padding: 0 28px 0 10px !important;
+        border: 0 !important;
+        border-radius: 2px !important;
+        background:  #F4F4F4 !important;
+        color: #141414 !important;
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
 
-.badge-outdated{
-  background:#fff3e6 !important;
-  color:#c2410c !important;
-}
+    #categorySelect:focus,
+    .filter-bar select:focus {
+        border: 0 !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
 
-/* Action icons */
-.action-btn.edit{
-  color:var(--theme) !important;
-}
-.action-btn.edit:hover{
-  color:var(--theme-hover) !important;
-}
+    #reset {
+        display: none !important;
+    }
 
-.action-btn.delete:hover{
-  transform:scale(1.1);
-}
+    @media (max-width: 768px) {
+        .filter-bar {
+            flex-wrap: wrap;
+        }
 
-.action-btn.share{
-  color:var(--theme) !important;
-}
+        .filter-title {
+            width: 100%;
+            margin-right: 0;
+            margin-bottom: 6px;
+        }
 
-/* Filter buttons */
-.btn-outline-success{
-  border-color:var(--theme) !important;
-  color:var(--theme) !important;
-}
-.btn-outline-success:hover{
-  background:var(--theme) !important;
-  color:#fff !important;
-}
-
-.btn-outline-danger{
-  border-color:#dc2626 !important;
-}
-
-.btn-outline-warning{
-  border-color:#f59e0b !important;
-}
-
-.btn-outline-secondary{
-  border-color:var(--theme-border) !important;
-}
-.btn-outline-secondary:hover{
-  background:var(--theme) !important;
-  color:#fff !important;
-}
-
-/* Active filter highlight */
-.filter.active{
-  background:var(--theme) !important;
-  color:#fff !important;
-  border-color:var(--theme) !important;
-}
-
-/* Dropdown refinement */
-.filter-bar select{
-  border:1px solid #e5e7eb !important;
-}
-.filter-bar select:focus{
-  border-color:var(--theme) !important;
-  box-shadow:0 0 0 3px rgba(243,138,140,.25) !important;
-}
-
-/* Spinner */
-.spinner-border{
-  color:var(--theme) !important;
-}
-
-/* Pagination */
-.page-item.active .page-link{
-  background:var(--theme) !important;
-  border-color:var(--theme) !important;
-}
-
-.page-link{
-  color:var(--theme) !important;
-}
-
-.page-link:hover{
-  background:rgba(243,138,140,.08) !important;
-}
-
-/* Smooth subtle lift */
-.table{
-  border-radius:12px;
-  overflow:hidden;
-}
+        .filter-dropdown-wrap {
+            margin-left: 0;
+            width: 100%;
+            min-width: 100%;
+        }
+    }
 </style>
 
-<div class="container my-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold">Password Vault</h2>
-    </div>
+<div class="containerr my-2">
+   
 
     {{-- === Filter Bar === --}}
-    <div class="filter-bar mb-3">
-        <button class="btn btn-sm btn-outline-success filter" data-filter="strong">Strong</button>
-        <button class="btn btn-sm btn-outline-danger filter" data-filter="weak">Weak</button>
-        <button class="btn btn-sm btn-outline-warning filter" data-filter="outdated">Outdated</button>
+    {{-- === Filter Bar === --}}
+<div class="filter-bar mb-3">
+    <div class="filter-title">Password Vault</div>
 
-        {{-- Category Dropdown --}}
+    <button class="btn btn-sm btn-outline-success filter filter-chip" data-filter="strong">Strong</button>
+    <button class="btn btn-sm btn-outline-danger filter filter-chip" data-filter="weak">Weak</button>
+    <button class="btn btn-sm btn-outline-warning filter filter-chip" data-filter="outdated">Outdated</button>
+
+    <div class="filter-dropdown-wrap">
         <select id="categorySelect" class="form-select form-select-sm d-inline-block w-auto">
-            <option value=""> Category </option>
+            <option value="">Category</option>
             @foreach($categories as $cat)
                 <option value="{{ $cat->id }}">{{ $cat->name }}</option>
             @endforeach
         </select>
-        {{-- Sort Dropdown --}}
-<!-- <select id="sortSelect" class="form-select form-select-sm d-inline-block w-auto">
-    <option value="">Sort: Last Updated</option>
-    <option value="title_asc">Title (A–Z)</option>
-    <option value="title_desc">Title (Z–A)</option>
-    <option value="updated_asc">Oldest Updated</option>
-    <option value="updated_desc">Newest Updated</option>
-</select> -->
-
-        {{-- Reset Button --}}
-        <button id="reset" class="btn btn-sm btn-outline-secondary">Reset</button>
     </div>
+
+    <button id="reset" class="btn btn-sm btn-outline-secondary">Reset</button>
+</div>
 
     {{-- === Loading Spinner === --}}
     <div id="loading">
@@ -306,8 +367,6 @@ a.text-primary:hover{
                     <tbody>
                         @foreach($passwords as $entry)
                             <tr>
-                                
-
                                 <td class="fw-semibold">{{ $entry->title }}</td>
                                 <td>{{ $entry->username ?? '-' }}</td>
 
@@ -391,20 +450,16 @@ a.text-primary:hover{
 <script>
 $(document).ready(function() {
 
-    // Function to load filtered data
     function loadPasswords(params = {}) {
         $('#loading').show();
         $.ajax({
             url: "{{ route('passwords.frontable') }}",
             data: params,
             success: function(response) {
-                // Replace only the table content
                 $('#passwordTable').html($(response).find('#passwordTable').html());
-                // ✅ Re-initialize event handlers from your modal script
-if (typeof initPasswordScripts === 'function') {
-    initPasswordScripts();
-}
-
+                if (typeof initPasswordScripts === 'function') {
+                    initPasswordScripts();
+                }
             },
             complete: function() {
                 $('#loading').hide();
@@ -415,36 +470,32 @@ if (typeof initPasswordScripts === 'function') {
         });
     }
 
-    // Filter by health (Strong / Weak / Outdated)
     $('.filter').on('click', function() {
         let filter = $(this).data('filter');
         loadPasswords({ filter: filter });
     });
 
-    // Filter by category
     $('#categorySelect').on('change', function() {
         let category = $(this).val();
         loadPasswords({ category: category });
     });
-    // Sort by dropdown
-$('#sortSelect').on('change', function() {
-    let sort = $(this).val();
-    let category = $('#categorySelect').val();
-    let filter = $('.filter.active').data('filter') || '';
-    loadPasswords({ sort: sort, category: category, filter: filter });
-});
-$('.filter').on('click', function() {
-    $('.filter').removeClass('active');
-    $(this).addClass('active');
-    let filter = $(this).data('filter');
-    let sort = $('#sortSelect').val();
-    let category = $('#categorySelect').val();
-    loadPasswords({ filter: filter, sort: sort, category: category });
-});
 
+    $('#sortSelect').on('change', function() {
+        let sort = $(this).val();
+        let category = $('#categorySelect').val();
+        let filter = $('.filter.active').data('filter') || '';
+        loadPasswords({ sort: sort, category: category, filter: filter });
+    });
 
+    $('.filter').on('click', function() {
+        $('.filter').removeClass('active');
+        $(this).addClass('active');
+        let filter = $(this).data('filter');
+        let sort = $('#sortSelect').val();
+        let category = $('#categorySelect').val();
+        loadPasswords({ filter: filter, sort: sort, category: category });
+    });
 
-    // Reset filters
     $('#reset').on('click', function() {
         loadPasswords();
     });

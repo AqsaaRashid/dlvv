@@ -2,7 +2,7 @@
 
 <style>
     body {
-        background-color: #f8fafc;
+        background-color: #F4F4F4;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
@@ -12,22 +12,24 @@
 
     /* Header Banner */
     .page-header {
-        background: linear-gradient(135deg, #FDEDEE, #F9DCDD);
+        background: #ffffff;
         padding: 24px 30px;
         border-radius: 12px;
         margin-bottom: 30px;
-        box-shadow: 0 4px 12px rgba(243,138,140,0.12);
+        border-left: 5px solid #FF4B00;
+        box-shadow: 0 4px 10px rgba(255,75,0,0.08);
     }
 
     .page-header h2 {
         margin: 0;
         font-weight: 700;
-        color: #842029;
+        color: #FF4B00;
     }
 
     .page-header p {
         margin: 4px 0 0;
-        color: #6b7280;
+        color: #FF4B00;
+        opacity: 0.7;
         font-size: 14px;
     }
 
@@ -36,42 +38,46 @@
         background: #ffffff;
         border-radius: 14px;
         padding: 30px;
-        box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+        box-shadow: 0 6px 16px rgba(255,75,0,0.08);
+        border: 1px solid rgba(255,75,0,0.15);
     }
 
     label {
         font-weight: 600;
         margin-bottom: 6px;
-        color: #374151;
+        color: #FF4B00;
     }
 
     .form-control {
-        background: #f9fafb;
-        border: 1px solid #e5e7eb;
+        background: #F4F4F4;
+        border: 1px solid rgba(255,75,0,0.2);
         border-radius: 10px;
         padding: 12px 14px;
         transition: 0.2s ease;
+        color: #FF4B00;
     }
 
     .form-control:focus {
-        border-color: #F38A8C;
-        box-shadow: 0 0 0 3px rgba(243,138,140,0.25);
-        background: #fff;
+        border-color: #FF4B00;
+        box-shadow: 0 0 0 3px rgba(255,75,0,0.2);
+        background: #ffffff;
     }
 
     .btn-create {
-        background-color: #F38A8C;
+        background-color: #FF4B00;
         border: none;
         padding: 12px 24px;
         border-radius: 10px;
         font-weight: 600;
-        box-shadow: 0 6px 14px rgba(243,138,140,0.25);
+        color: #ffffff;
+        box-shadow: 0 6px 14px rgba(255,75,0,0.25);
         transition: 0.25s ease;
     }
 
     .btn-create:hover {
-        background-color: #C96B6D;
+        background-color: #FF4B00;
         transform: translateY(-2px);
+        opacity: 0.9;
     }
 
     @media (max-width: 768px) {

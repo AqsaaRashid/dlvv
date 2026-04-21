@@ -22,11 +22,11 @@
        HEADER TITLE
     =============================== */
     .trash-title {
-        background: linear-gradient(135deg, #FDEDEE, #F9DCDD);
+        background: linear-gradient(135deg, #fff1e8, #f36118);
         padding: 20px;
         border-radius: 14px;
         margin-bottom: 25px;
-        box-shadow: 0 4px 12px rgba(243,138,140,0.15);
+        box-shadow: 0 4px 12px rgba(255,90,0,0.15);
         color: #842029;
     }
 
@@ -34,7 +34,7 @@
        TABLE
     =============================== */
     table thead {
-        background: #fff0f1;
+        background: #fff4ec;
     }
 
     table th {
@@ -48,22 +48,23 @@
     }
 
     table tbody tr:hover {
-        background-color: #fff5f6;
+        background-color: #fff8f3;
     }
 
     /* ===============================
        BUTTONS
     =============================== */
     .btn-restore {
-        background-color: #F38A8C;
-        border-color: #F38A8C;
+        background-color: #ff5a00;
+        border-color: #ff5a00;
         color: white;
-        box-shadow: 0 4px 10px rgba(243,138,140,0.25);
+        box-shadow: 0 4px 10px rgba(255,90,0,0.22);
     }
 
     .btn-restore:hover {
-        background-color: #C96B6D;
-        border-color: #C96B6D;
+        background-color: #e65100;
+        border-color: #e65100;
+        color: white;
     }
 
     .btn-delete {
@@ -75,6 +76,7 @@
     .btn-delete:hover {
         background-color: #b91c1c;
         border-color: #b91c1c;
+        color: white;
     }
 
     /* ===============================
@@ -83,16 +85,16 @@
     .empty-box {
         text-align: center;
         padding: 50px;
-        background: #fff5f6;
+        background: #fff8f3;
         border-radius: 14px;
         color: #6b7280;
         font-size: 15px;
-        box-shadow: 0 6px 18px rgba(243,138,140,0.08);
+        box-shadow: 0 6px 18px rgba(255,90,0,0.08);
     }
 
     .empty-box i {
         font-size: 2.5rem;
-        color: #F38A8C;
+        color: #ff5a00;
     }
 
     /* ===============================
@@ -246,5 +248,5 @@
         </div>
     </div>
 </div>
-
+  
 </x-app-layout>

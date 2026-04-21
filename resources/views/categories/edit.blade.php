@@ -66,19 +66,18 @@
         }
 
 
-        
 /* =========================================================
-   CORAL THEME OVERRIDE
-   Primary: #F38A8C
-   Hover: #C96B6D
-   Soft BG: #FDEDEE
+   ORANGE THEME OVERRIDE
+   Primary: #ff5a00
+   Hover: #e65100
+   Soft BG: #fff1e8
    ========================================================= */
 
 :root{
-  --theme:#F38A8C;
-  --theme-hover:#C96B6D;
-  --theme-soft:#FDEDEE;
-  --theme-border:rgba(243,138,140,.25);
+  --theme:#ff5a00;
+  --theme-hover:#e65100;
+  --theme-soft:#fff1e8;
+  --theme-border:rgba(255,90,0,.22);
 }
 
 /* Background */
@@ -105,7 +104,7 @@ h2.fw-bold{
 
 .form-control:focus{
   border-color:var(--theme) !important;
-  box-shadow:0 0 0 3px rgba(243,138,140,.25) !important;
+  box-shadow:0 0 0 3px rgba(255,90,0,.18) !important;
 }
 
 /* Logo upload icon */
@@ -116,13 +115,11 @@ h2.fw-bold{
   color:var(--theme-hover) !important;
 }
 
-/* Buttons */
-
 /* Primary buttons */
 .btn-primary{
   background-color:var(--theme) !important;
   border-color:var(--theme) !important;
-  box-shadow:0 6px 14px rgba(243,138,140,.25) !important;
+  box-shadow:0 6px 14px rgba(255,90,0,.20) !important;
 }
 .btn-primary:hover{
   background-color:var(--theme-hover) !important;
@@ -146,7 +143,7 @@ h2.fw-bold{
 .btn-outline-secondary:hover{
   border-color:var(--theme) !important;
   color:var(--theme) !important;
-  background:rgba(243,138,140,.08) !important;
+  background:rgba(255,90,0,.06) !important;
 }
 
 /* Social cards */
@@ -184,6 +181,13 @@ hr{
 /* Subtle hover effect on cards */
 .card:hover{
   box-shadow:0 10px 22px rgba(15,23,42,.08) !important;
+}
+
+/* Responsive save button full width theme */
+@media(max-width:767px){
+  .btn-primary{
+    background-color:var(--theme) !important;
+  }
 }
 
 /* Responsive save button full width theme */

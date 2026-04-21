@@ -1,8 +1,7 @@
 <x-app-layout>
-
 <style>
     body {
-        background-color: #f9fafc;
+        background-color: #F4F4F4;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
@@ -10,18 +9,20 @@
         background: #ffffff;
         border-radius: 16px;
         padding: 30px;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        box-shadow: 0 10px 20px rgba(255,75,0,0.06);
         margin-top: 40px;
+        border: 1px solid rgba(255,75,0,0.15);
     }
 
     /* Header */
     .tenant-header {
-        background: linear-gradient(135deg, #FDEDEE, #F9DCDD);
+        background: #ffffff;
         padding: 22px;
         border-radius: 14px;
         margin-bottom: 25px;
-        box-shadow: 0 4px 12px rgba(243,138,140,0.15);
-        color: #842029;
+        border-left: 5px solid #FF4B00;
+        box-shadow: 0 4px 10px rgba(255,75,0,0.08);
+        color: #FF4B00;
     }
 
     .tenant-header h2 {
@@ -31,39 +32,43 @@
 
     /* Button */
     .btn-primary {
-        background-color: #F38A8C;
-        border-color: #F38A8C;
-        box-shadow: 0 4px 10px rgba(243,138,140,0.25);
+        background-color: #FF4B00;
+        border-color: #FF4B00;
+        color: #ffffff;
     }
 
     .btn-primary:hover {
-        background-color: #C96B6D;
-        border-color: #C96B6D;
+        background-color: #FF4B00;
+        border-color: #FF4B00;
+        opacity: 0.9;
     }
 
     .btn-danger {
-        background-color: #dc2626;
-        border-color: #dc2626;
+        background-color: #FF4B00;
+        border-color: #FF4B00;
+        color: #ffffff;
     }
 
     .btn-danger:hover {
-        background-color: #b91c1c;
-        border-color: #b91c1c;
+        background-color: #FF4B00;
+        border-color: #FF4B00;
+        opacity: 0.9;
     }
 
     /* Table */
     .modern-table {
         border-radius: 14px;
         overflow: hidden;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        background: #ffffff;
+        border: 1px solid #F4F4F4;
     }
 
     .modern-table thead {
-        background: #F38A8C;
+        background: #FF4B00;
     }
 
     .modern-table thead th {
-        color: white;
+        color: #ffffff;
         font-weight: 600;
         font-size: 0.85rem;
         text-transform: uppercase;
@@ -72,15 +77,22 @@
 
     .modern-table tbody tr {
         transition: 0.2s ease;
+        border-bottom: 1px solid #F4F4F4;
     }
 
     .modern-table tbody tr:hover {
-        background-color: #fff5f6;
+        background-color: #F4F4F4;
     }
 
     .modern-table td {
         padding: 14px;
         vertical-align: middle;
+    }
+
+    /* Text adjustments */
+    .text-muted {
+        color: #FF4B00 !important;
+        opacity: 0.7;
     }
 
     /* Responsive Card Mode */
@@ -96,12 +108,12 @@
         }
 
         tbody tr {
-            background: white;
-            border: 1px solid #eee;
+            background: #ffffff;
+            border: 1px solid #F4F4F4;
             border-radius: 14px;
             margin-bottom: 15px;
             padding: 15px;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 6px 12px rgba(255,75,0,0.08);
         }
 
         tbody td {
@@ -111,7 +123,7 @@
 
         tbody td:first-child {
             font-weight: 600;
-            color: #1f2937;
+            color: #FF4B00;
         }
 
         tbody td:last-child {
@@ -123,7 +135,6 @@
         }
     }
 </style>
-
 <div class="tenant-container">
 
     <!-- Header -->
