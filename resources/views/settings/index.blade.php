@@ -1,264 +1,250 @@
 <x-app-layout>
-    <style>
-        body {
-            background-color: #f9fafc;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+   <style>
 
-        .container {
-            background-color: #fff;
-            border-radius: 12px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-        }
-
-        .section-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            background: #ffffff;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
-            transition: all 0.2s ease-in-out;
-        }
-
-        .section-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
-        }
-
-        .gradient-header {
-            background: linear-gradient(135deg, #e0f2fe, #dbeafe);
-            color: #1e3a8a;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 30px;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.1);
-        }
-
-        /* DARK MODE */
-        body.dark-mode {
-            background-color: #1e293b !important;
-            color: #f1f5f9 !important;
-        }
-        body.dark-mode .container {
-            background-color: #0f172a !important;
-            color: #f8fafc;
-            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.05);
-        }
-        body.dark-mode .section-card {
-            background-color: #1e293b;
-            border-color: #334155;
-            color: #e2e8f0;
-        }
-        body.dark-mode input,
-        body.dark-mode select {
-            background-color: #1e293b;
-            color: #f8fafc;
-            border-color: #334155;
-        }
-        body.dark-mode .gradient-header {
-            background: linear-gradient(135deg, #334155, #1e293b);
-            color: #e0f2fe;
-        }
-        
-        /* ==================================
-   PROFILE PICTURE – RESPONSIVE FIX
-   CSS ONLY
-   ================================== */
-
-@media (max-width: 767px) {
-
-    /* Profile Picture container */
-    .section-card form .flex.items-center {
-        flex-direction: column !important;
-        align-items: center !important;
-        text-align: center;
-        gap: 12px;
-    }
-
-    /* Avatar image */
-    .section-card form img {
-        width: 88px;
-        height: 88px;
-    }
-
-    /* File input below avatar */
-    .section-card form input[type="file"] {
-        width: 100%;
-        font-size: 14px;
-    }
-
-    /* Update avatar button */
-    .section-card form button {
-        width: 100%;
-        margin-top: 10px;
-    }
-}
-
-/* Very small phones */
-@media (max-width: 375px) {
-
-    .section-card form img {
-        width: 72px;
-        height: 72px;
-    }
-}
-
-/* =========================================================
-   CUSTOM THEME (ONLY 3 COLORS)
-   #FF4B00 | #ffffff | #F4F4F4
-   ========================================================= */
-
+/* =========================
+   CLEAN MINIMAL THEME
+========================= */
 :root{
-  --theme:#FF4B00;
-  --theme-soft:#F4F4F4;
-  --border:#F4F4F4;
+    --primary:#FF4B00;
+    --bg:#F4F4F4;
+    --card:#ffffff;
+    --text:#2d2d2d;
+    --muted:#777;
+    --border:#eaeaea;
 }
 
-/* Header */
+/* =========================
+   BASE
+========================= */
+body{
+    background:var(--bg);
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color:var(--text);
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container{
+    background:var(--card);
+    border-radius:12px;
+    padding:28px;
+    border:1px solid var(--border);
+}
+
+/* =========================
+   HEADER (VERY CLEAN)
+========================= */
+/* =========================
+   HEADER (MATCH PREVIOUS PAGES)
+========================= */
 .gradient-header{
-  background:#ffffff !important;
-  color: var(--theme) !important;
-  border-left:5px solid var(--theme);
-  box-shadow:0 4px 10px rgba(255,75,0,.08) !important;
+     background: #ffffff;
+        padding: 22px 26px;
+        border-radius: 16px;
+        margin-bottom: 24px;
+        border-left: 5px solid #FF4B00;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.04);
 }
+
+.gradient-header h2{
+    color: var(--text);
+    font-weight: 600;
+    font-size: 22px;
+    margin: 0;
+}
+
 .gradient-header p{
-  color: var(--theme) !important;
-  opacity:.7;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
 }
 
-/* Cards */
+
+
+/* =========================
+   CARDS (SOFT & SIMPLE)
+========================= */
 .section-card{
-  border-color: rgba(255,75,0,.15) !important;
-  background:#ffffff !important;
-}
-.section-card:hover{
-  box-shadow:0 10px 20px rgba(255,75,0,.1) !important;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    transition:0.2s ease;
 }
 
-/* Buttons (primary) */
-.bg-blue-600,
-button.bg-blue-600,
-a.bg-blue-600{
-  background-color: var(--theme) !important;
-  border-color: var(--theme) !important;
-  color:#ffffff !important;
+.section-card:hover{
+    border-color:#ddd;
 }
+
+/* =========================
+   TITLES
+========================= */
+.section-card h3{
+    font-size:16px;
+    font-weight:600;
+    color:var(--text);
+}
+
+/* =========================
+   INPUTS (CLEAN)
+========================= */
+input,
+select,
+textarea,
+.form-control,
+.form-select{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:var(--primary);
+    box-shadow:none;
+    outline:none;
+}
+
+/* =========================
+   BUTTONS (MODERN)
+========================= */
+.bg-blue-600,
+button.bg-blue-600{
+    background:var(--primary) !important;
+    border:none;
+    color:#fff;
+    border-radius:8px;
+    font-weight:500;
+    padding:8px 14px;
+}
+
 .bg-blue-600:hover{
-  opacity:.9;
+    opacity:0.9;
 }
 
 /* Outline buttons */
 .btn-outline-primary{
-  border-color: var(--theme) !important;
-  color: var(--theme) !important;
-}
-.btn-outline-primary:hover{
-  background-color: var(--theme) !important;
-  color:#ffffff !important;
+    border:1px solid var(--primary);
+    color:var(--primary);
+    border-radius:8px;
 }
 
-/* Icons */
+.btn-outline-primary:hover{
+    background:var(--primary);
+    color:#fff;
+}
+
+.btn-outline-secondary{
+    border-radius:8px;
+}
+
+/* Danger */
+.btn-danger,
+.bg-red-600{
+    background:var(--primary) !important;
+    border:none;
+    color:#fff;
+}
+
+/* =========================
+   ALERT
+========================= */
+.alert-warning{
+    background:#fff7f3;
+    border:1px solid #ffe1d6;
+    color:#8a3d1f;
+    border-radius:8px;
+}
+
+/* =========================
+   MODAL
+========================= */
+.modal-content{
+    border-radius:12px;
+    border:1px solid var(--border);
+}
+
+.modal-title{
+    font-weight:600;
+}
+
+/* =========================
+   CHECKBOX / TOGGLE
+========================= */
+.accent-blue-600{
+    accent-color:var(--primary);
+}
+
+.peer:checked ~ div{
+    background:var(--primary) !important;
+}
+
+/* =========================
+   IMAGE
+========================= */
+.section-card img{
+    border-radius:50%;
+}
+
+/* =========================
+   TEXT COLORS FIX
+========================= */
 .text-blue-600,
 .text-purple-600,
 .text-indigo-600,
 .text-pink-600,
 .text-green-600,
 .text-yellow-600{
-  color: var(--theme) !important;
+    color:var(--primary) !important;
 }
 
-/* Inputs */
-input, select, textarea,
-.form-control, .form-select{
-  border-color: rgba(255,75,0,.2) !important;
-  background:#F4F4F4 !important;
-  color: var(--theme) !important;
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:768px){
+
+    .container{
+        padding:20px;
+    }
+
+    .section-card{
+        padding:18px !important;
+    }
+
+    .section-card form .flex.items-center{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    button{
+        width:100%;
+    }
 }
 
-input:focus,
-select:focus,
-textarea:focus{
-  border-color: var(--theme) !important;
-  box-shadow: 0 0 0 3px rgba(255,75,0,.2) !important;
-  background:#ffffff !important;
-}
-
-/* Toggle switch */
-.peer:checked ~ div,
-.peer-checked\:bg-blue-600{
-  background-color: var(--theme) !important;
-}
-
-/* Checkboxes */
-.accent-blue-600{
-  accent-color: var(--theme) !important;
-}
-
-/* Links */
-a.text-blue-600{
-  color: var(--theme) !important;
-}
-
-/* Alerts */
-.alert-warning{
-  border-color: rgba(255,75,0,.2) !important;
-  background:#F4F4F4 !important;
-}
-
-/* Danger buttons (kept same color theme) */
-button.bg-red-600,
-a.bg-red-600,
-.btn-danger{
-  background-color: var(--theme) !important;
-  border-color: var(--theme) !important;
-  color:#ffffff !important;
-}
-
-/* Modal */
-.modal-content{
-  border-radius:14px !important;
-  border:1px solid rgba(255,75,0,.2) !important;
-}
-.modal-header{
-  background:#ffffff !important;
-  border-bottom:1px solid rgba(255,75,0,.2) !important;
-}
-.modal-title{
-  color: var(--theme) !important;
-}
-
-/* Dark Mode (Adjusted to theme) */
+/* =========================
+   DARK MODE (KEEP SIMPLE)
+========================= */
 body.dark-mode{
-  background:#F4F4F4 !important;
-  color: var(--theme) !important;
+    background:var(--bg);
 }
 
 body.dark-mode .container,
 body.dark-mode .section-card{
-  background:#ffffff !important;
-  color: var(--theme) !important;
+    background:#fff;
+    color:var(--text);
 }
 
-body.dark-mode input,
-body.dark-mode select{
-  background:#F4F4F4 !important;
-  color: var(--theme) !important;
-}
-
-body.dark-mode .gradient-header{
-  background:#ffffff !important;
-  color: var(--theme) !important;
-}
-    </style>
-
+</style>
     <div class="container py-4" style="margin-top:-10px;">
 
         {{-- HEADER --}}
-        <div class="gradient-header shadow-sm mb-8">
-            <h2 class="text-2xl font-bold mb-1">Account Settings</h2>
-            <p class="text-sm text-gray-700">Manage your profile, security, and preferences</p>
-        </div>
+      <div class="gradient-header shadow-sm">
+    <h2>Account Settings</h2>
+    <p>Manage your profile, security, and preferences</p>
+</div>
 
         {{-- ALERTS --}}
         @if(session('success'))

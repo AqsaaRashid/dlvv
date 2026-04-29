@@ -2,251 +2,214 @@
 
 <style>
     body {
-        background-color: #f9fafc;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #F9F9F9;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+        color: #111827;
     }
 
     .container-box {
-        background-color: white;
-        border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.05);
-        padding: 32px;
+        background: #FFFFFF;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.04);
+        border: 1px solid #f1f1f1;
     }
 
-    .fw-bold {
-        color: #1f2937;
-        font-weight: 600;
-    }
-
-    /* ===============================
-       HEADER TITLE
-    =============================== */
+    /* HEADER */
     .trash-title {
-        background: linear-gradient(135deg, #fff1e8, #f36118);
-        padding: 20px;
+        background: #ffffff;
+        border-left: 5px solid #FF4B00;
+        padding: 18px 20px;
         border-radius: 14px;
-        margin-bottom: 25px;
-        box-shadow: 0 4px 12px rgba(255,90,0,0.15);
-        color: #842029;
+        margin-bottom: 22px;
     }
 
-    /* ===============================
-       TABLE
-    =============================== */
-    table thead {
-        background: #fff4ec;
+    .trash-title h2 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin: 0;
     }
 
-    table th {
-        color: #842029;
+    .trash-title small {
+        color: #6b7280;
+    }
+
+    /* CARD ITEM */
+    .trash-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 14px;
+        border: 1px solid #f3f4f6;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+        transition: 0.25s ease;
+    }
+
+    .trash-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+
+    .trash-title-text {
         font-weight: 600;
-        font-size: 14px;
+        font-size: 15px;
+        color: #111827;
     }
 
-    table tbody tr {
-        transition: 0.2s ease;
+    .trash-meta {
+        font-size: 12.5px;
+        color: #6b7280;
+        margin-top: 4px;
     }
 
-    table tbody tr:hover {
-        background-color: #fff8f3;
+    /* ACTIONS */
+    .action-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
     }
 
-    /* ===============================
-       BUTTONS
-    =============================== */
     .btn-restore {
-        background-color: #ff5a00;
-        border-color: #ff5a00;
+        background: #FF4B00;
         color: white;
-        box-shadow: 0 4px 10px rgba(255,90,0,0.22);
+        border: none;
+        border-radius: 10px;
+        padding: 7px 14px;
+        font-size: 13px;
+        transition: 0.2s;
+        cursor: pointer;
     }
 
     .btn-restore:hover {
-        background-color: #e65100;
-        border-color: #e65100;
-        color: white;
+        background: #e24300;
     }
 
     .btn-delete {
-        background-color: #dc2626;
-        border-color: #dc2626;
-        color: white;
+        background: transparent;
+        color: #ef4444;
+        border: 1px solid #ef4444;
+        border-radius: 10px;
+        padding: 7px 14px;
+        font-size: 13px;
+        transition: 0.2s;
+        cursor: pointer;
     }
 
     .btn-delete:hover {
-        background-color: #b91c1c;
-        border-color: #b91c1c;
+        background: #ef4444;
         color: white;
     }
 
-    /* ===============================
-       EMPTY STATE
-    =============================== */
+    /* EMPTY STATE */
     .empty-box {
         text-align: center;
-        padding: 50px;
-        background: #fff8f3;
-        border-radius: 14px;
-        color: #6b7280;
-        font-size: 15px;
-        box-shadow: 0 6px 18px rgba(255,90,0,0.08);
+        padding: 60px 20px;
+        background: #ffffff;
+        border-radius: 18px;
+        border: 1px dashed #e5e7eb;
     }
 
     .empty-box i {
         font-size: 2.5rem;
-        color: #ff5a00;
+        color: #FF4B00;
+        margin-bottom: 10px;
     }
 
-    /* ===============================
-       RESPONSIVE (KEEPING YOUR LOGIC)
-    =============================== */
-    @media (max-width: 991px) {
+    .empty-box p {
+        color: #6b7280;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
         .container-box {
-            padding: 20px !important;
-            margin-top: 0 !important;
+            padding: 18px;
         }
 
-        h2.fw-bold {
-            font-size: 1.4rem;
-        }
-    }
-
-    @media (max-width: 767px) {
-
-        table,
-        thead,
-        tbody,
-        th,
-        td,
-        tr {
-            display: block;
-            width: 100%;
-        }
-
-        table thead {
-            display: none;
-        }
-
-        table tbody tr {
-            background: #ffffff;
-            border: 1px solid #f1f1f1;
-            border-radius: 14px;
-            padding: 14px;
-            margin-bottom: 14px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        table tbody td {
-            padding: 6px 0;
-            border: none;
-        }
-
-        table tbody td:first-child {
-            font-weight: 600;
-            color: #1f2937;
-            font-size: 15px;
-        }
-
-        table tbody td:nth-child(2) {
-            font-size: 13px;
-            color: #6b7280;
-        }
-
-        table tbody td:last-child {
-            margin-top: 10px;
-        }
-
-        table tbody td:last-child .d-flex {
+        .action-group {
             flex-direction: column;
-            gap: 8px;
         }
 
-        table tbody td:last-child .btn {
+        .btn-restore,
+        .btn-delete {
             width: 100%;
-            font-size: 14px;
-            padding: 8px 12px;
-        }
-    }
-
-    @media (max-width: 375px) {
-        h2.fw-bold {
-            font-size: 1.25rem;
         }
 
-        table tbody td:first-child {
-            font-size: 14px;
+        .trash-title h2 {
+            font-size: 1.3rem;
         }
     }
 </style>
 
 <div class="d-flex">
     <div class="flex-grow-1">
-        <div class="container-box my-5" style="margin-top:-25px !important;">
 
-            <!-- Header -->
+        <div class="container-box my-5" style="margin-top:-20px !important;">
+
+            <!-- HEADER -->
             <div class="trash-title">
-                <h2 class="fw-bold mb-0">🗑️ Trash Bin</h2>
-                <small>Recover deleted passwords within 30 days.</small>
+                <h2>🗑️ Trash Bin</h2>
+                <small>Recover deleted passwords within 30 days</small>
             </div>
 
+            <!-- SUCCESS MESSAGE -->
             @if(session('success'))
                 <div class="alert alert-success mb-3">
                     {{ session('success') }}
                 </div>
             @endif
 
+            <!-- CONTENT -->
             @if($trash->count())
-                <table class="table align-middle">
-                    <thead>
-                        <tr>
-                            <th>Title</th>
-                            <th>Deleted At</th>
-                            <th style="width: 220px;">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($trash as $item)
-                        <tr>
-                            <td class="fw-semibold">{{ $item->title }}</td>
-                            <td class="text-muted">{{ $item->deleted_at->diffForHumans() }}</td>
-                            <td>
-                                <div class="d-flex gap-2">
 
-                                    <!-- Restore -->
-                                    <form action="{{ route('passwords.restore', $item->id) }}" method="POST">
-                                        @csrf
-                                        <button class="btn btn-restore btn-sm px-3">
-                                            <i class="bi bi-arrow-counterclockwise me-1"></i> Restore
-                                        </button>
-                                    </form>
+                @foreach ($trash as $item)
+                    <div class="trash-card">
 
-                                    <!-- Permanent Delete -->
-                                    <form action="{{ route('passwords.forceDelete', $item->id) }}" method="POST">
-                                        @csrf @method('DELETE')
-                                        <button class="btn btn-delete btn-sm px-3"
-                                            onclick="return confirm('This will permanently delete the entry. Continue?')">
-                                            <i class="bi bi-trash3 me-1"></i> Delete
-                                        </button>
-                                    </form>
+                        <div class="trash-title-text">
+                            {{ $item->title }}
+                        </div>
 
-                                </div>
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        <div class="trash-meta">
+                            Deleted {{ $item->deleted_at->diffForHumans() }}
+                        </div>
+
+                        <div class="action-group">
+
+                            <!-- RESTORE -->
+                            <form action="{{ route('passwords.restore', $item->id) }}" method="POST">
+                                @csrf
+                                <button class="btn-restore" type="submit">
+                                    Restore
+                                </button>
+                            </form>
+
+                            <!-- DELETE -->
+                            <form action="{{ route('passwords.forceDelete', $item->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button class="btn-delete"
+                                    onclick="return confirm('This will permanently delete this item. Continue?')">
+                                    Delete
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+                @endforeach
 
             @else
+
                 <div class="empty-box">
                     <i class="bi bi-trash3"></i>
-                    <p class="mt-3 mb-0">
-                        Your trash bin is empty. Deleted passwords will appear here.
-                    </p>
+                    <p>Your trash bin is empty. Deleted items will appear here.</p>
                 </div>
+
             @endif
 
         </div>
     </div>
 </div>
-  
+
 </x-app-layout>

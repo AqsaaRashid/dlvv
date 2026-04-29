@@ -307,6 +307,27 @@ hr{
     background-color:var(--theme) !important;
   }
 }
+
+ .page-header {
+        background: #ffffff;
+        padding: 22px 26px;
+        border-radius: 16px;
+        margin-bottom: 24px;
+        border-left: 5px solid #FF4B00;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .page-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .page-header p {
+        margin: 4px 0 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
 </style>
 
     <div class="d-flex">
@@ -315,14 +336,21 @@ hr{
         {{-- Main content --}}
         <div class="flex-grow-1">
             <div class="container my-5" style="margin-top: -10px !important;">
-                <h2 class="fw-bold mb-4">Add New Password</h2>
-
+ <!-- HEADER -->
+    <div class="page-header">
+        <h2>Add New Password</h2>
+        <p>Add a new Password and save</p>
+    </div>
                 @if(session('success'))
                     <div class="alert alert-success">{{ session('success') }}</div>
                 @endif
 
-                <form action="{{ route('passwords.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('passwords.store') }}" method="POST" enctype="multipart/form-data" autocomplete="off">
 @csrf
+
+
+    <form action="{{ route('passwords.store') }}" method="POST" enctype="multipart/form-data" autocomplete="off">
+    @csrf
 
     <!-- Row 1: Title + Logo -->
     <!-- Row 1: Title + Floating Logo Icon -->
@@ -346,20 +374,17 @@ hr{
     <div class="row mb-3">
         <div class="col-md-6">
             <label class="form-label fw-semibold">Username</label>
-            <input type="text" name="username" class="form-control" placeholder="example@gmail.com">
-        </div>
+<input type="text" name="username" class="form-control" placeholder="example@gmail.com" autocomplete="off">        </div>
 
         <div class="col-md-6">
             <label class="form-label fw-semibold">Password</label>
             <div class="input-group">
-                <input type="password" name="password" id="password" required class="form-control" placeholder="********">
-                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password','toggleIcon')">
+<input type="password" name="password" id="password" required class="form-control" placeholder="********" autocomplete="new-password">                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password','toggleIcon')">
                     <i class="bi bi-eye-slash" id="toggleIcon"></i>
                 </button>
             </div>
         </div>
     </div>
-
     <!-- Row 3: URL + Category -->
     <div class="row mb-3">
         <div class="col-md-6">

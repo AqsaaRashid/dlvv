@@ -5,7 +5,10 @@ namespace App\Providers;
 use App\Models\Category;
 use App\Models\Notification;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Auth\Events\Login;
+use App\Listeners\DetectNewDeviceLogin;
 use App\Services\CustomTwoFactorAuthenticationProvider;
 use Laravel\Fortify\TwoFactorAuthenticationProvider;
 
@@ -26,6 +29,20 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        /*
+        |--------------------------------------------------------------------------
+        | Login Event Listener
+        |--------------------------------------------------------------------------
+        | When a user logs in, this listener checks whether the device/browser
+        | is new. If it is new, a security email notification will be sent.
+        */
+        Event::listen(Login::class, DetectNewDeviceLogin::class);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Global View Data
+        |--------------------------------------------------------------------------
+        */
         View::composer('*', function ($view) {
             $categories = collect();
             $notifications = collect();
@@ -53,9 +70,9 @@ class AppServiceProvider extends ServiceProvider
             }
 
             $view->with([
-                'categories'   => $categories,
-                'notifications'=> $notifications,
-                'unreadCount'  => $unreadCount,
+                'categories'    => $categories,
+                'notifications' => $notifications,
+                'unreadCount'   => $unreadCount,
             ]);
         });
     }

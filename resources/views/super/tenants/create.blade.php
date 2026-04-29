@@ -2,100 +2,126 @@
 
 <style>
     body {
-        background-color: #F4F4F4;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #F9F9F9;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        color: #111827;
     }
 
     .page-wrapper {
         padding: 30px 40px;
     }
 
-    /* Header Banner */
+    /* HEADER */
     .page-header {
         background: #ffffff;
-        padding: 24px 30px;
-        border-radius: 12px;
-        margin-bottom: 30px;
+        padding: 22px 26px;
+        border-radius: 16px;
+        margin-bottom: 24px;
         border-left: 5px solid #FF4B00;
-        box-shadow: 0 4px 10px rgba(255,75,0,0.08);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.04);
     }
 
     .page-header h2 {
         margin: 0;
         font-weight: 700;
-        color: #FF4B00;
+        font-size: 1.5rem;
+        color: #111827;
     }
 
     .page-header p {
         margin: 4px 0 0;
-        color: #FF4B00;
-        opacity: 0.7;
+        color: #6b7280;
         font-size: 14px;
     }
 
-    /* Card Section */
+    /* FORM CARD */
     .form-section {
         background: #ffffff;
-        border-radius: 14px;
-        padding: 30px;
-        box-shadow: 0 6px 16px rgba(255,75,0,0.08);
-        border: 1px solid rgba(255,75,0,0.15);
+        border-radius: 18px;
+        padding: 28px;
+        border: 1px solid #f1f1f1;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
     }
 
+    /* LABEL */
     label {
         font-weight: 600;
+        font-size: 13px;
+        color: #374151;
         margin-bottom: 6px;
-        color: #FF4B00;
+        display: block;
     }
 
+    /* INPUT */
     .form-control {
-        background: #F4F4F4;
-        border: 1px solid rgba(255,75,0,0.2);
+        background: #F9F9F9;
+        border: 1px solid #e5e7eb;
         border-radius: 10px;
-        padding: 12px 14px;
+        padding: 11px 14px;
+        font-size: 14px;
         transition: 0.2s ease;
-        color: #FF4B00;
+        color: #111827;
     }
 
     .form-control:focus {
         border-color: #FF4B00;
-        box-shadow: 0 0 0 3px rgba(255,75,0,0.2);
+        box-shadow: 0 0 0 3px rgba(255,75,0,0.12);
         background: #ffffff;
+        outline: none;
     }
 
+    /* BUTTON */
     .btn-create {
-        background-color: #FF4B00;
+        background: #FF4B00;
         border: none;
-        padding: 12px 24px;
-        border-radius: 10px;
+        padding: 10px 18px;
+        border-radius: 12px;
         font-weight: 600;
+        font-size: 14px;
         color: #ffffff;
-        box-shadow: 0 6px 14px rgba(255,75,0,0.25);
-        transition: 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 8px 18px rgba(255,75,0,0.18);
+        transition: 0.2s ease;
     }
 
     .btn-create:hover {
-        background-color: #FF4B00;
+        background: #e24300;
         transform: translateY(-2px);
-        opacity: 0.9;
+        box-shadow: 0 12px 24px rgba(255,75,0,0.22);
     }
 
+    .btn-create:active {
+        transform: translateY(0px);
+    }
+
+    /* GRID SPACING */
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    /* RESPONSIVE */
     @media (max-width: 768px) {
         .page-wrapper {
-            padding: 20px;
+            padding: 18px;
+        }
+
+        .form-section {
+            padding: 18px;
         }
     }
 </style>
 
 <div class="page-wrapper">
 
-    <!-- Header -->
+    <!-- HEADER -->
     <div class="page-header">
         <h2>Create Tenant + Admin</h2>
-        <p>Register a new tenant company and assign an administrator.</p>
+        <p>Register a new tenant and assign an administrator account</p>
     </div>
 
-    <!-- Form Section -->
+    <!-- FORM -->
     <div class="form-section">
 
         <form method="POST" action="{{ route('super.tenants.store') }}">
@@ -103,31 +129,32 @@
 
             <div class="row">
 
-                <div class="col-md-6 mb-4">
+                <div class="col-md-6 form-group">
                     <label>Company Name</label>
                     <input name="company_name" class="form-control" required>
                 </div>
 
-                <div class="col-md-6 mb-4">
+                <div class="col-md-6 form-group">
                     <label>Admin Name</label>
                     <input name="admin_name" class="form-control" required>
                 </div>
 
-                <div class="col-md-6 mb-4">
+                <div class="col-md-6 form-group">
                     <label>Admin Email</label>
                     <input name="admin_email" type="email" class="form-control" required>
                 </div>
 
-                <div class="col-md-6 mb-4">
+                <div class="col-md-6 form-group">
                     <label>Admin Password</label>
                     <input name="admin_password" type="password" class="form-control" required>
                 </div>
 
             </div>
 
-            <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-create text-white">
-                    <i class="bi bi-building-add me-1"></i> Create Tenant
+            <div class="d-flex justify-content-end mt-3">
+                <button type="submit" class="btn-create">
+                    <i class="bi bi-building-add"></i>
+                    Create Tenant
                 </button>
             </div>
 

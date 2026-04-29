@@ -18,7 +18,10 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Notification;
 use Illuminate\Support\Facades\Storage;
-
+use App\Notifications\VaultBackupNotification;
+use App\Notifications\PasswordRevealedNotification;
+use Illuminate\Support\Facades\RateLimiter;
+use App\Notifications\RateLimitSecurityNotification;
 class PasswordEntryController extends Controller
 {
     public static function isWeakPassword($password)
@@ -34,6 +37,47 @@ class PasswordEntryController extends Controller
         $this->middleware('auth');
     }
 
+    private function checkSensitiveRateLimit(string $action, Request $request, int $maxAttempts = 5, int $decaySeconds = 300)
+{
+    $user = Auth::user();
+
+    $key = 'sensitive-action:' . $action . ':' . $user->id . ':' . $request->ip();
+
+    if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
+        ActivityLog::create([
+            'user_id' => $user->id,
+            'action' => "Rate limit blocked: {$action}",
+            'ip_address' => $request->ip(),
+        ]);
+
+        $user->notify(new RateLimitSecurityNotification($action, $request->ip()));
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Too many attempts. Please try again after a few minutes.',
+        ], 429);
+    }
+
+    return null;
+}
+
+private function hitSensitiveRateLimit(string $action, Request $request, int $decaySeconds = 300): void
+{
+    $user = Auth::user();
+
+    $key = 'sensitive-action:' . $action . ':' . $user->id . ':' . $request->ip();
+
+    RateLimiter::hit($key, $decaySeconds);
+}
+
+private function clearSensitiveRateLimit(string $action, Request $request): void
+{
+    $user = Auth::user();
+
+    $key = 'sensitive-action:' . $action . ':' . $user->id . ':' . $request->ip();
+
+    RateLimiter::clear($key);
+}
    public function index(Request $request)
 {
     $search = $request->input('search');
@@ -465,91 +509,139 @@ if ($request->filled('password')) {
 }
 
 
-    public function decrypt(Request $request)
-    {
-        $request->validate([
-            'entry_id' => 'required|exists:password_entries,id',
-            'auth_password' => 'required|string',
-        ]);
+  public function decrypt(Request $request)
+{
+    $request->validate([
+        'entry_id' => 'required|exists:password_entries,id',
+        'auth_password' => 'required|string',
+    ]);
 
-        $user = Auth::user();
+    $limited = $this->checkSensitiveRateLimit('Password Reveal', $request);
 
-        if (!Hash::check($request->auth_password, $user->password)) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Incorrect password.',
-            ]);
-        }
-
-        if ($user->hasRole('Admin')) {
-            $entry = PasswordEntry::findOrFail($request->entry_id);
-        } else {
-            $entry = PasswordEntry::where(function ($query) use ($user) {
-                $query->where('user_id', $user->id)
-                    ->orWhere('shared_with_team', true);
-            })->findOrFail($request->entry_id);
-        }
-
-        try {
-            $decryptedPassword = Crypt::decryptString($entry->encrypted_password);
-
-            ActivityLog::create([
-                'user_id'   => Auth::id(),
-                'action'    => "Decrypted password for entry '{$entry->title}'",
-                'ip_address'=> $request->ip(),
-            ]);
-
-            return response()->json([
-                'success' => true,
-                'password' => $decryptedPassword,
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Error decrypting the password.',
-            ]);
-        }
+    if ($limited) {
+        return $limited;
     }
 
+    $user = Auth::user();
+
+    if (!Hash::check($request->auth_password, $user->password)) {
+        $this->hitSensitiveRateLimit('Password Reveal', $request);
+
+        ActivityLog::create([
+            'user_id' => $user->id,
+            'action' => "Failed password reveal attempt",
+            'ip_address' => $request->ip(),
+        ]);
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Incorrect password.',
+        ]);
+    }
+
+    if ($user->hasRole('Admin')) {
+        $entry = PasswordEntry::findOrFail($request->entry_id);
+    } else {
+        $entry = PasswordEntry::where(function ($query) use ($user) {
+            $query->where('user_id', $user->id)
+                ->orWhere('shared_with_team', true);
+        })->findOrFail($request->entry_id);
+    }
+
+    try {
+        $decryptedPassword = Crypt::decryptString($entry->encrypted_password);
+
+        ActivityLog::create([
+            'user_id'   => Auth::id(),
+            'action'    => "Decrypted password for entry '{$entry->title}'",
+            'ip_address'=> $request->ip(),
+        ]);
+
+        $user->notify(new PasswordRevealedNotification($entry->title, $request->ip()));
+
+        $this->clearSensitiveRateLimit('Password Reveal', $request);
+
+        return response()->json([
+            'success' => true,
+            'password' => $decryptedPassword,
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error decrypting the password.',
+        ]);
+    }
+}
     // new one
-    public function decryptSocial(Request $request)
-    {
-        $request->validate([
-            'account_id'   => 'required|exists:social_accounts,id',
-            'auth_password'=> 'required|string',
+   public function decryptSocial(Request $request)
+{
+    $request->validate([
+        'account_id'   => 'required|exists:social_accounts,id',
+        'auth_password'=> 'required|string',
+    ]);
+
+    $limited = $this->checkSensitiveRateLimit('Social Password Reveal', $request);
+
+    if ($limited) {
+        return $limited;
+    }
+
+    $user = Auth::user();
+
+    if (!Hash::check($request->auth_password, $user->password)) {
+        $this->hitSensitiveRateLimit('Social Password Reveal', $request);
+
+        ActivityLog::create([
+            'user_id' => $user->id,
+            'action' => "Failed social password reveal attempt",
+            'ip_address' => $request->ip(),
         ]);
 
-        $user = Auth::user();
-        if (!Hash::check($request->auth_password, $user->password)) {
-            return response()->json(['success' => false, 'message' => 'Incorrect password.']);
-        }
+        return response()->json([
+            'success' => false,
+            'message' => 'Incorrect password.',
+        ]);
+    }
 
-        // Only allow admins, or owners / team-shared entries
-        $account = \App\Models\SocialAccount::with('passwordEntry')
-            ->where('id', $request->account_id)
-            ->firstOrFail();
+    $account = \App\Models\SocialAccount::with('passwordEntry')
+        ->where('id', $request->account_id)
+        ->firstOrFail();
 
-        if (!$user->hasRole('Admin')) {
-            $belongs = $account->passwordEntry->user_id === $user->id || $account->passwordEntry->shared_with_team;
-            if (!$belongs) {
-                abort(403);
-            }
-        }
+    if (!$user->hasRole('Admin')) {
+        $belongs = $account->passwordEntry->user_id === $user->id || $account->passwordEntry->shared_with_team;
 
-        try {
-            $pwd = Crypt::decryptString($account->encrypted_password);
-
-            ActivityLog::create([
-                'user_id'   => Auth::id(),
-                'action'    => "Decrypted social account ({$account->platform}) for entry '{$account->passwordEntry->title}'",
-                'ip_address'=> $request->ip(),
-            ]);
-
-            return response()->json(['success' => true, 'password' => $pwd]);
-        } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => 'Error decrypting the password.']);
+        if (!$belongs) {
+            abort(403);
         }
     }
+
+    try {
+        $pwd = Crypt::decryptString($account->encrypted_password);
+
+        ActivityLog::create([
+            'user_id'   => Auth::id(),
+            'action'    => "Decrypted social account ({$account->platform}) for entry '{$account->passwordEntry->title}'",
+            'ip_address'=> $request->ip(),
+        ]);
+
+        $user->notify(new PasswordRevealedNotification(
+            $account->platform . ' social account under ' . $account->passwordEntry->title,
+            $request->ip()
+        ));
+
+        $this->clearSensitiveRateLimit('Social Password Reveal', $request);
+
+        return response()->json([
+            'success' => true,
+            'password' => $pwd
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error decrypting the password.'
+        ]);
+    }
+}
     //  end
 
     public function show($id)
@@ -817,9 +909,12 @@ $categories = Category::visibleForUser()
 
     // Update last backup timestamp
     $user->update([
-        'last_backup_at' => now(),
-    ]);
-    $user->refresh();
+    'last_backup_at' => now(),
+]);
+
+$user->notify(new VaultBackupNotification('Backup', request()->ip()));
+
+$user->refresh();
 
     // Download CSV & auto-delete after
     return response()->download($filepath)->deleteFileAfterSend(true);
@@ -899,9 +994,31 @@ public function securityPage()
 
 public function backupConfirm(Request $request)
 {
-    if (!Hash::check($request->password, auth()->user()->password)) {
+    $request->validate([
+        'password' => 'required|string',
+    ]);
+
+    $limited = $this->checkSensitiveRateLimit('Backup Confirm', $request);
+
+    if ($limited) {
+        return back()->with('error', 'Too many failed backup attempts. Please try again after a few minutes.');
+    }
+
+    $user = auth()->user();
+
+    if (!Hash::check($request->password, $user->password)) {
+        $this->hitSensitiveRateLimit('Backup Confirm', $request);
+
+        ActivityLog::create([
+            'user_id' => $user->id,
+            'action' => "Failed backup confirmation attempt",
+            'ip_address' => $request->ip(),
+        ]);
+
         return back()->with('error', 'Incorrect password.');
     }
+
+    $this->clearSensitiveRateLimit('Backup Confirm', $request);
 
     return redirect()->route('passwords.backup');
 }

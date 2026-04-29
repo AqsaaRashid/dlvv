@@ -7,11 +7,51 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Notifications\SystemNotification;
-
+use App\Notifications\VaultBackupNotification;
+use Illuminate\Support\Facades\RateLimiter;
+use App\Models\ActivityLog;
+use App\Notifications\RateLimitSecurityNotification;
 class SettingsController extends Controller
 {
 
+private function checkSensitiveRateLimit(string $action, Request $request, int $maxAttempts = 5, int $decaySeconds = 300)
+{
+    $user = Auth::user();
 
+    $key = 'sensitive-action:' . $action . ':' . $user->id . ':' . $request->ip();
+
+    if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
+        ActivityLog::create([
+            'user_id' => $user->id,
+            'action' => "Rate limit blocked: {$action}",
+            'ip_address' => $request->ip(),
+        ]);
+
+        $user->notify(new RateLimitSecurityNotification($action, $request->ip()));
+
+        return true;
+    }
+
+    return false;
+}
+
+private function hitSensitiveRateLimit(string $action, Request $request, int $decaySeconds = 300): void
+{
+    $user = Auth::user();
+
+    $key = 'sensitive-action:' . $action . ':' . $user->id . ':' . $request->ip();
+
+    RateLimiter::hit($key, $decaySeconds);
+}
+
+private function clearSensitiveRateLimit(string $action, Request $request): void
+{
+    $user = Auth::user();
+
+    $key = 'sensitive-action:' . $action . ':' . $user->id . ':' . $request->ip();
+
+    RateLimiter::clear($key);
+}
 
     public function requireReauth()
 {
@@ -200,11 +240,14 @@ class SettingsController extends Controller
     $filename = 'vault-export-' . now()->format('Y-m-d_H-i-s') . '.csv';
     $path = storage_path('app/' . $filename);
 
-    // Save file
-    file_put_contents($path, $csvData);
+// Save file
+file_put_contents($path, $csvData);
 
-    // Download & delete after sending
-    return response()->download($path)->deleteFileAfterSend(true);
+// Send email notification when CSV export is performed
+$user->notify(new VaultBackupNotification('CSV Export', request()->ip()));
+
+// Download & delete after sending
+return response()->download($path)->deleteFileAfterSend(true);
 }
 // csvfile
 public function sampleCsv()
@@ -314,18 +357,58 @@ return redirect()->route('login')->with('success', 'Your account was permanently
 
 public function confirmExportVault(Request $request)
 {
-    if (!Hash::check($request->password, auth()->user()->password)) {
+    $request->validate([
+        'password' => 'required|string',
+    ]);
+
+    if ($this->checkSensitiveRateLimit('Vault Export Confirm', $request)) {
+        return back()->with('error', 'Too many attempts. Please try again after a few minutes.');
+    }
+
+    $user = auth()->user();
+
+    if (!Hash::check($request->password, $user->password)) {
+        $this->hitSensitiveRateLimit('Vault Export Confirm', $request);
+
+        ActivityLog::create([
+            'user_id' => $user->id,
+            'action' => "Failed vault export confirmation attempt",
+            'ip_address' => $request->ip(),
+        ]);
+
         return back()->with('error', 'Incorrect password.');
     }
+
+    $this->clearSensitiveRateLimit('Vault Export Confirm', $request);
 
     return redirect()->route('settings.exportVault');
 }
 
 public function confirmExportCsv(Request $request)
 {
-    if (!Hash::check($request->password, auth()->user()->password)) {
+    $request->validate([
+        'password' => 'required|string',
+    ]);
+
+    if ($this->checkSensitiveRateLimit('CSV Export Confirm', $request)) {
+        return back()->with('error', 'Too many attempts. Please try again after a few minutes.');
+    }
+
+    $user = auth()->user();
+
+    if (!Hash::check($request->password, $user->password)) {
+        $this->hitSensitiveRateLimit('CSV Export Confirm', $request);
+
+        ActivityLog::create([
+            'user_id' => $user->id,
+            'action' => "Failed CSV export confirmation attempt",
+            'ip_address' => $request->ip(),
+        ]);
+
         return back()->with('error', 'Incorrect password.');
     }
+
+    $this->clearSensitiveRateLimit('CSV Export Confirm', $request);
 
     return redirect()->route('settings.exportCsv');
 }
